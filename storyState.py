@@ -3,6 +3,19 @@ class StoryState:
         self.location = "Salon"
         self.clues_found = []
         self.suspicions = {}
+        self.cast = []  # ← wird später gesetzt
+        self.locations = [
+            "Salon", "Bibliothek", "Küche", "Gewächshaus", "Garten", "Gästezimmer"
+        ]
+        self.initial_clues = [
+            "Offenes Fenster im Salon",
+            "Blutiger Brieföffner",
+            "Zerrissener Liebesbrief",
+            "Fußspuren im Garten"
+        ]
+
+    def register_characters(self, characters: dict):
+        self.cast = [f"{char.name} ({char.role})" for char in characters.values()]
 
     def add_clue(self, clue):
         if clue not in self.clues_found:

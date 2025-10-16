@@ -7,13 +7,21 @@ class Character:
         self.background = background # backgroundstory / context
         self.chat_history = []
 
-    def build_prompt(self, player_input):
+    def build_prompt(self, player_input, story_state=None):
+        world_info = ""
+
+        if story_state:
+            world_info = (
+            f"Bekannte Personen: {', '.join(story_state.cast)}\n"
+            f"Bekannte Orte: {', '.join(story_state.locations)}\n"
+            f"Bekannte Hinweise: {', '.join(story_state.initial_clues)}\n\n"
+            "Regel: Erfinde keine neuen Personen, Orte oder Gegenstände. "
+            "Wenn etwas unbekannt ist, sag höflich, dass du es nicht weißt.\n\n"
+            )
         system_prompt = (
-            f"Du bist {self.name}, ein Charakter in einer klassischen englischen Kriminalgeschichte.\n"
-            f"Rolle: {self.role}\n"
-            f"Hintergrund: {self.background}\n"
-            "Du gibst keine Hinweise darauf, dass du ein KI-Modell bist."
-            "Gib keine Informationen preis, die ein Mörder nicht freiwillig sagen würde.\n\n"
+        f"{world_info}"
+        f"Du bist {self.name}, {self.role}.\n"
+        f"{self.background}\n"
         )
 
         history = "\n".join([f"Spieler: {h[0]}\n{self.name}: {h[1]}" for h in self.chat_history])
@@ -22,8 +30,8 @@ class Character:
     
 
 
-    def respond_to(self, player_input):
-        prompt = self.build_prompt(player_input)
+    def respond_to(self, player_input, story_state=None):
+        prompt = self.build_prompt(player_input, story_state)
         response = query_llm(prompt)
         self.chat_history.append((player_input, response))
         return response

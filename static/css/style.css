@@ -1,0 +1,552 @@
+/* Vintage Detective Theme - 1930s Aesthetic */
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap');
+
+:root {
+    --sepia-dark: #3d2817;
+    --sepia-medium: #6b4423;
+    --sepia-light: #d4a574;
+    --paper-bg: #f4e8d0;
+    --ink-black: #1a1a1a;
+    --aged-white: #faf7f2;
+    --red-stamp: #8b2e2e;
+    --gold-accent: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', serif;
+    background: linear-gradient(135deg, var(--sepia-dark) 0%, var(--sepia-medium) 100%);
+    color: var(--ink-black);
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Intro Screen - Newspaper Style */
+#intro-screen {
+    padding: 2rem;
+}
+
+.newspaper {
+    background: var(--paper-bg);
+    max-width: 800px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--sepia-dark);
+    position: relative;
+}
+
+.newspaper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,0.02) 2px,
+            rgba(0,0,0,0.02) 4px
+        );
+    pointer-events: none;
+}
+
+.newspaper-header {
+    border-bottom: 4px double var(--sepia-dark);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+.newspaper-title {
+    font-family: 'Special Elite', monospace;
+    font-size: 3rem;
+    text-align: center;
+    letter-spacing: 0.3rem;
+    color: var(--sepia-dark);
+}
+
+.newspaper-date {
+    text-align: center;
+    font-style: italic;
+    color: var(--sepia-medium);
+    margin-top: 0.5rem;
+}
+
+.headline {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 2rem 0;
+    color: var(--red-stamp);
+    border-bottom: 2px solid var(--sepia-medium);
+    padding-bottom: 1rem;
+}
+
+.article {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    text-indent: 2rem;
+}
+
+.article-footer {
+    font-style: italic;
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    color: var(--sepia-medium);
+}
+
+/* Buttons */
+.btn-vintage {
+    display: block;
+    margin: 2rem auto 0;
+    padding: 1rem 3rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    background: var(--sepia-dark);
+    color: var(--aged-white);
+    border: 3px solid var(--gold-accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-vintage:hover {
+    background: var(--sepia-medium);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Game Screen */
+#game-screen {
+    padding: 1rem;
+}
+
+.game-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 1.5rem;
+    max-width: 1600px;
+    width: 100%;
+    height: 95vh;
+    margin: 0 auto;
+}
+
+/* Left Panel - Character Selection */
+.left-panel {
+    background: var(--paper-bg);
+    border: 2px solid var(--sepia-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    overflow-y: auto;
+}
+
+.panel-title {
+    font-family: 'Special Elite', monospace;
+    font-size: 1.5rem;
+    color: var(--sepia-dark);
+    border-bottom: 2px solid var(--sepia-medium);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.character-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.character-card {
+    background: var(--aged-white);
+    border: 2px solid var(--sepia-medium);
+    border-radius: 6px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.character-card:hover {
+    background: #fff;
+    border-color: var(--gold-accent);
+    transform: translateX(5px);
+    box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.character-card.active {
+    background: #fff;
+    border-color: var(--red-stamp);
+    border-width: 3px;
+}
+
+.character-portrait {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    border: 3px solid var(--sepia-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--sepia-light), var(--paper-bg));
+}
+
+.portrait-placeholder {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--sepia-dark);
+    font-family: 'Special Elite', monospace;
+}
+
+.character-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--sepia-dark);
+    margin-bottom: 0.3rem;
+}
+
+.character-role {
+    font-size: 0.95rem;
+    color: var(--sepia-medium);
+    font-style: italic;
+}
+
+/* Evidence Board */
+.evidence-board {
+    background: var(--aged-white);
+    border: 2px solid var(--sepia-medium);
+    border-radius: 6px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.evidence-title {
+    font-family: 'Special Elite', monospace;
+    font-size: 1.1rem;
+    color: var(--red-stamp);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.clues-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.clue-item {
+    background: var(--paper-bg);
+    padding: 0.7rem;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid var(--red-stamp);
+    font-size: 0.95rem;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.no-clues {
+    text-align: center;
+    color: var(--sepia-medium);
+    font-style: italic;
+    padding: 1rem;
+}
+
+/* Right Panel - Chat Interface */
+.right-panel {
+    background: var(--paper-bg);
+    border: 2px solid var(--sepia-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--sepia-medium);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+#chat-title {
+    font-family: 'Special Elite', monospace;
+    font-size: 1.5rem;
+    color: var(--sepia-dark);
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    background: var(--sepia-medium);
+    color: var(--aged-white);
+    border: 2px solid var(--sepia-dark);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-small:hover {
+    background: var(--sepia-dark);
+    transform: scale(1.05);
+}
+
+/* Chat Container */
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    background: var(--aged-white);
+    border: 1px solid var(--sepia-medium);
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.welcome-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--sepia-medium);
+}
+
+.welcome-message p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.hint {
+    font-style: italic;
+    font-size: 1rem !important;
+}
+
+/* Chat Messages */
+.message {
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-player {
+    text-align: right;
+}
+
+.message-character {
+    text-align: left;
+}
+
+.message-content {
+    display: inline-block;
+    max-width: 75%;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.message-player .message-content {
+    background: var(--sepia-light);
+    color: var(--ink-black);
+    border: 2px solid var(--sepia-medium);
+}
+
+.message-character .message-content {
+    background: var(--paper-bg);
+    color: var(--ink-black);
+    border: 2px solid var(--sepia-dark);
+}
+
+.message-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--sepia-dark);
+}
+
+.message-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Chat Input */
+.chat-input-area {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 1rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    border: 2px solid var(--sepia-medium);
+    border-radius: 6px;
+    background: var(--aged-white);
+    color: var(--ink-black);
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: var(--gold-accent);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+.btn-send {
+    padding: 1rem 2rem;
+    background: var(--sepia-dark);
+    color: var(--aged-white);
+    border: 2px solid var(--gold-accent);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-send:hover {
+    background: var(--red-stamp);
+    transform: scale(1.05);
+}
+
+.btn-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Loading Indicator */
+.typing-indicator {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    background: var(--paper-bg);
+    border: 2px solid var(--sepia-dark);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.typing-indicator span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--sepia-medium);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--paper-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--sepia-medium);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--sepia-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .game-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .left-panel {
+        height: auto;
+    }
+
+    .character-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .character-card {
+        flex: 1;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .newspaper {
+        padding: 2rem 1rem;
+    }
+
+    .newspaper-title {
+        font-size: 2rem;
+    }
+
+    .headline {
+        font-size: 1.8rem;
+    }
+
+    .article {
+        font-size: 1rem;
+    }
+
+    .message-content {
+        max-width: 85%;
+    }
+}

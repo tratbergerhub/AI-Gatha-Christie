@@ -1,93 +1,192 @@
 # AI-Gatha Christie
 
+An interactive murder mystery game set in 1932 England, where you play as a detective investigating the death of Lord Ashford at the Ashford Manor. Interrogate suspects, gather evidence, and solve the mystery using AI-powered character conversations.
 
+![Vintage Detective Game](https://img.shields.io/badge/Era-1932-sepia)
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![Flask](https://img.shields.io/badge/Flask-3.0.0-green)
 
-## Getting started
+## Features
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **AI-Powered Characters**: Interrogate three unique characters (Butler, Gardener, and Lady of the house), each with their own personality, secrets, and knowledge
+- **Vintage 1930s UI**: Immersive web interface with art deco styling, newspaper aesthetics, and period-appropriate design
+- **Dynamic Conversations**: Natural language processing allows you to ask any question - characters respond based on their background and what they know
+- **Evidence Tracking**: Collect clues throughout your investigation displayed in a detective's evidence board
+- **Atmospheric Experience**: Typewriter fonts, sepia tones, and vintage design create an authentic detective noir atmosphere
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## The Mystery
 
-## Add your files
+Lord Ashford has been found dead in the salon of his estate. Three individuals were present on the night of the incident:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- **James Whitmore** - The loyal butler who has served the family for over twenty years
+- **Margaret Greenfield** - The gardener who was working late in the greenhouse
+- **Lady Eleanor Ashford** - The widow with a complicated relationship with her late husband
 
-```
-cd existing_repo
-git remote add origin https://git.nwt.fhstp.ac.at/ds231015/ai-gatha-christie.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://git.nwt.fhstp.ac.at/ds231015/ai-gatha-christie/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Each character has their own perspective on the events of that fateful night. Can you uncover the truth?
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+
+### Prerequisites
+
+- Python 3.8 or higher
+- pip (Python package installer)
+
+### Setup
+
+1. Clone the repository:
+```bash
+git clone https://git.nwt.fhstp.ac.at/ds231015/ai-gatha-christie.git
+cd ai-gatha-christie
+```
+
+2. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+3. Set up your LLM API token (optional - uses default):
+```bash
+# On Windows
+set LLM_TOKEN=your_token_here
+
+# On Linux/Mac
+export LLM_TOKEN=your_token_here
+```
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Web Interface (Recommended)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+1. Start the Flask server:
+```bash
+python app.py
+```
+
+2. Open your browser and navigate to:
+```
+http://localhost:5000
+```
+
+3. Click "Begin Investigation" and start interrogating suspects!
+
+### Command Line Interface
+
+If you prefer the original CLI experience:
+
+```bash
+python main.py
+```
+
+Then follow the prompts to select characters and ask questions.
+
+## Project Structure
+
+```
+ai-gatha-christie/
+├── app.py                 # Flask web application
+├── main.py               # Command-line interface
+├── character.py          # Character class and conversation logic
+├── storyState.py        # Game state management
+├── llm_connector.py     # LLM API integration
+├── requirements.txt     # Python dependencies
+├── templates/
+│   └── index.html       # Main web interface
+└── static/
+    ├── css/
+    │   └── style.css    # Vintage detective styling
+    └── js/
+        └── game.js      # Interactive chat functionality
+```
+
+## How to Play
+
+1. **Read the Introduction**: Learn about the murder at Ashford Manor
+2. **Select a Character**: Choose who you want to interrogate
+3. **Ask Questions**: Type your questions naturally - ask about their whereabouts, what they saw, their relationships, etc.
+4. **Gather Evidence**: Pay attention to their responses and watch for clues
+5. **Switch Between Characters**: Interview all three suspects to piece together the full story
+6. **Solve the Mystery**: Use the evidence you've collected to determine what really happened
+
+## Tips for Detectives
+
+- Ask specific questions about the night of the murder
+- Pay attention to inconsistencies between different characters' stories
+- Ask about relationships between characters
+- Inquire about specific locations (salon, kitchen, greenhouse, garden)
+- Look for mentioned clues (window, letter, footprints, etc.)
+- Characters may be evasive or protective - press them on suspicious points
+
+## Technology Stack
+
+- **Backend**: Python 3.8+, Flask 3.0.0
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript
+- **AI**: Custom LLM integration via API
+- **Design**: Vintage 1930s aesthetic with responsive layout
+
+## Configuration
+
+The LLM connector can be configured in [llm_connector.py](llm_connector.py:4-10):
+
+- `BASE`: API endpoint URL
+- `TOKEN`: Authentication token (can be set via environment variable)
+- `MODEL`: The LLM model to use
+
+## Development
+
+### Adding New Characters
+
+1. Create a character prompt in [app.py](app.py) or [main.py](main.py)
+2. Add the character to the characters dictionary
+3. Update the UI in [index.html](templates/index.html) to include the new character card
+4. Add character info to [game.js](static/js/game.js)
+
+### Customizing the Story
+
+- Modify character backgrounds and personalities in the prompt strings
+- Add new clues in [storyState.py](storyState.py:10-15)
+- Change locations and settings in [storyState.py](storyState.py:7-9)
+
+## Browser Compatibility
+
+- Chrome/Edge (recommended)
+- Firefox
+- Safari
+- Opera
+
+## Known Issues
+
+- Long conversations may slow down on older browsers
+- Character portrait images are placeholders (letters)
+
+## Future Enhancements
+
+- [ ] Add actual character portrait images
+- [ ] Multiple mystery scenarios
+- [ ] Save/load game progress
+- [ ] Accusation and solution validation system
+- [ ] Sound effects and background music
+- [ ] Multiple language support
+- [ ] Mobile app version
 
 ## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+This is a student project. If you'd like to contribute:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a merge request
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Authors
+
+Created as part of a Data Science project at FH St. Pölten.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Educational project - see institution guidelines.
+
+## Acknowledgments
+
+- Inspired by Agatha Christie's murder mystery novels
+- Art Deco and 1930s detective noir aesthetics
+- LLM technology for dynamic character interactions

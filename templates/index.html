@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ashford Manor Mystery - 1932</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="screen active">
+        <div class="newspaper">
+            <div class="newspaper-header">
+                <h1 class="newspaper-title">THE SUSSEX CHRONICLE</h1>
+                <p class="newspaper-date">Sussex, England - Autumn 1932</p>
+            </div>
+            <div class="newspaper-content">
+                <h2 class="headline">TRAGEDY AT ASHFORD MANOR</h2>
+                <p class="article">
+                    Lord Ashford was found deceased in the salon of his estate last evening.
+                    The circumstances remain unclear, and the local constabulary has requested
+                    the assistance of a skilled detective to interrogate the household staff
+                    and family members.
+                </p>
+                <p class="article">
+                    As the investigating detective, you must question three individuals present
+                    at the manor on the night of the incident: James Whitmore (the butler),
+                    Margaret Greenfield (the gardener), and Lady Eleanor Ashford (the widow).
+                </p>
+                <p class="article-footer">
+                    Your keen investigative skills are required to uncover the truth behind
+                    this most mysterious affair.
+                </p>
+            </div>
+            <button class="btn-vintage" onclick="startInvestigation()">Begin Investigation</button>
+        </div>
+    </div>
+
+    <!-- Main Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <!-- Left Panel - Character Selection -->
+            <div class="left-panel">
+                <h2 class="panel-title">Suspects & Witnesses</h2>
+                <div class="character-list">
+                    <div class="character-card" onclick="selectCharacter('james', event)">
+                        <div class="character-portrait james-portrait">
+                            <div class="portrait-placeholder">J</div>
+                        </div>
+                        <h3 class="character-name">James Whitmore</h3>
+                        <p class="character-role">Butler</p>
+                    </div>
+
+                    <div class="character-card" onclick="selectCharacter('margaret', event)">
+                        <div class="character-portrait margaret-portrait">
+                            <div class="portrait-placeholder">M</div>
+                        </div>
+                        <h3 class="character-name">Margaret Greenfield</h3>
+                        <p class="character-role">Gärtnerin</p>
+                    </div>
+
+                    <div class="character-card" onclick="selectCharacter('eleanor', event)">
+                        <div class="character-portrait eleanor-portrait">
+                            <div class="portrait-placeholder">E</div>
+                        </div>
+                        <h3 class="character-name">Lady Eleanor</h3>
+                        <p class="character-role">Hausherrin</p>
+                    </div>
+                </div>
+
+                <!-- Evidence Board -->
+                <div class="evidence-board">
+                    <h3 class="evidence-title">Evidence Collected</h3>
+                    <div id="clues-list" class="clues-list">
+                        <p class="no-clues">No evidence found yet...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Chat Interface -->
+            <div class="right-panel">
+                <div class="chat-header">
+                    <h2 id="chat-title">Select a person to interrogate</h2>
+                    <button class="btn-small" onclick="returnToSelection()">Back to Selection</button>
+                </div>
+
+                <div id="chat-container" class="chat-container">
+                    <div class="welcome-message">
+                        <p>Select a suspect or witness from the left panel to begin your interrogation.</p>
+                        <p class="hint">Pay close attention to their answers - they may reveal crucial evidence.</p>
+                    </div>
+                </div>
+
+                <div id="chat-input-area" class="chat-input-area" style="display: none;">
+                    <input
+                        type="text"
+                        id="player-input"
+                        class="chat-input"
+                        placeholder="Type your question..."
+                        onkeypress="handleKeyPress(event)"
+                    />
+                    <button class="btn-send" onclick="sendMessage()">Ask</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

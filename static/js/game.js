@@ -40,7 +40,7 @@ function selectCharacter(characterId, event) {
     // Update chat title
     const charInfo = characterInfo[characterId];
     document.getElementById('chat-title').textContent =
-        `Interrogating: ${charInfo.fullName}`;
+        `Verhör: ${charInfo.fullName}`;
 
     // Clear chat and show welcome
     const chatContainer = document.getElementById('chat-container');
@@ -63,9 +63,9 @@ function selectCharacter(characterId, event) {
 // Get character greeting
 function getGreeting(characterId) {
     const greetings = {
-        james: "Good day, Sir/Madam. I am at your service. How may I assist you with your inquiries?",
-        margaret: "Detective. I suppose you want to ask me some questions. Go ahead then.",
-        eleanor: "Detective. I trust you will conduct this investigation with the utmost discretion. What do you wish to know?"
+        james: "Guten Tag, Sir/Madam. Ich stehe zu Ihrer Verfügung. Wie kann ich Ihnen bei Ihren Ermittlungen behilflich sein?",
+        margaret: "Detektiv. Ich nehme an, Sie wollen mir ein paar Fragen stellen. Dann legen Sie mal los.",
+        eleanor: "Detektiv. Ich vertraue darauf, dass Sie diese Untersuchung mit äußerster Diskretion durchführen werden. Was möchten Sie wissen?"
     };
     return greetings[characterId];
 }
@@ -79,13 +79,13 @@ function returnToSelection() {
         card.classList.remove('active');
     });
 
-    document.getElementById('chat-title').textContent = 'Select a person to interrogate';
+    document.getElementById('chat-title').textContent = 'Wählen Sie eine Person für das Verhör';
 
     const chatContainer = document.getElementById('chat-container');
     chatContainer.innerHTML = `
         <div class="welcome-message">
-            <p>Select a suspect or witness from the left panel to begin your interrogation.</p>
-            <p class="hint">Pay close attention to their answers - they may reveal crucial evidence.</p>
+            <p>Wählen Sie einen Verdächtigen oder Zeugen aus dem linken Bereich, um mit dem Verhör zu beginnen.</p>
+            <p class="hint">Achten Sie genau auf die Antworten - sie könnten wichtige Beweise enthüllen.</p>
         </div>
     `;
 
@@ -160,7 +160,7 @@ async function sendMessage() {
             addMessage('character', data.response, charInfo.fullName);
         } else {
             console.warn('[WARNING] No response in data');
-            addMessage('character', 'I... I seem to have nothing to say.', characterInfo[currentCharacter].fullName);
+            addMessage('character', 'Ich... ich scheine nichts zu sagen zu haben.', characterInfo[currentCharacter].fullName);
         }
 
         // Update clues
@@ -169,7 +169,7 @@ async function sendMessage() {
     } catch (error) {
         console.error('[ERROR] Exception:', error);
         removeTypingIndicator();
-        addMessage('character', 'I... I seem to be unable to respond at the moment. Please try again. (Error: ' + error.message + ')', 'System');
+        addMessage('character', 'Ich... ich kann im Moment nicht antworten. Bitte versuchen Sie es erneut. (Fehler: ' + error.message + ')', 'System');
     } finally {
         isProcessing = false;
         inputField.disabled = false;
@@ -187,7 +187,7 @@ function addMessage(sender, text, characterName = null) {
         messageDiv.className = 'message message-player';
         messageDiv.innerHTML = `
             <div class="message-content">
-                <div class="message-label">Detective (You)</div>
+                <div class="message-label">Detektiv (Sie)</div>
                 <div class="message-text">${escapeHtml(text)}</div>
             </div>
         `;
@@ -195,7 +195,7 @@ function addMessage(sender, text, characterName = null) {
         messageDiv.className = 'message message-character';
         messageDiv.innerHTML = `
             <div class="message-content">
-                <div class="message-label">${characterName || 'Character'}</div>
+                <div class="message-label">${characterName || 'Charakter'}</div>
                 <div class="message-text">${escapeHtml(text)}</div>
             </div>
         `;
@@ -229,7 +229,7 @@ function updateClues(clues) {
     const cluesList = document.getElementById('clues-list');
 
     if (!clues || clues.length === 0) {
-        cluesList.innerHTML = '<p class="no-clues">No evidence found yet...</p>';
+        cluesList.innerHTML = '<p class="no-clues">Noch keine Beweise gefunden...</p>';
         return;
     }
 

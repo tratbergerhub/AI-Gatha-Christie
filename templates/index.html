@@ -11,28 +11,28 @@
     <div id="intro-screen" class="screen active">
         <div class="newspaper">
             <div class="newspaper-header">
-                <h1 class="newspaper-title">THE SUSSEX CHRONICLE</h1>
-                <p class="newspaper-date">Sussex, England - Autumn 1932</p>
+                <h1 class="newspaper-title">DIE SUSSEX CHRONIK</h1>
+                <p class="newspaper-date">Sussex, England - Herbst 1932</p>
             </div>
             <div class="newspaper-content">
-                <h2 class="headline">TRAGEDY AT ASHFORD MANOR</h2>
+                <h2 class="headline">TRAGÖDIE BEI ASHFORD MANOR</h2>
                 <p class="article">
-                    Lord Ashford was found deceased in the salon of his estate last evening.
-                    The circumstances remain unclear, and the local constabulary has requested
-                    the assistance of a skilled detective to interrogate the household staff
-                    and family members.
+                    Lord Ashford wurde gestern Abend tot im Salon seines Anwesens aufgefunden.
+                    Die Umstände sind unklar, und die örtliche Polizei hat die Unterstützung
+                    eines erfahrenen Detektivs angefordert, um das Hauspersonal und die
+                    Familienmitglieder zu befragen.
                 </p>
                 <p class="article">
-                    As the investigating detective, you must question three individuals present
-                    at the manor on the night of the incident: James Whitmore (the butler),
-                    Margaret Greenfield (the gardener), and Lady Eleanor Ashford (the widow).
+                    Als ermittelnder Detektiv müssen Sie drei Personen befragen, die in der
+                    Tatnacht auf dem Anwesen anwesend waren: James Whitmore (der Butler),
+                    Margaret Greenfield (die Gärtnerin) und Lady Eleanor Ashford (die Witwe).
                 </p>
                 <p class="article-footer">
-                    Your keen investigative skills are required to uncover the truth behind
-                    this most mysterious affair.
+                    Ihre scharfsinnigen Ermittlungsfähigkeiten sind gefragt, um die Wahrheit
+                    hinter dieser höchst mysteriösen Angelegenheit aufzudecken.
                 </p>
             </div>
-            <button class="btn-vintage" onclick="startInvestigation()">Begin Investigation</button>
+            <button class="btn-vintage" onclick="startInvestigation()">Ermittlung Beginnen</button>
         </div>
     </div>
 
@@ -41,7 +41,7 @@
         <div class="game-container">
             <!-- Left Panel - Character Selection -->
             <div class="left-panel">
-                <h2 class="panel-title">Suspects & Witnesses</h2>
+                <h2 class="panel-title">Verdächtige & Zeugen</h2>
                 <div class="character-list">
                     <div class="character-card" onclick="selectCharacter('james', event)">
                         <div class="character-portrait james-portrait">
@@ -70,9 +70,9 @@
 
                 <!-- Evidence Board -->
                 <div class="evidence-board">
-                    <h3 class="evidence-title">Evidence Collected</h3>
+                    <h3 class="evidence-title">Gesammelte Beweise</h3>
                     <div id="clues-list" class="clues-list">
-                        <p class="no-clues">No evidence found yet...</p>
+                        <p class="no-clues">Noch keine Beweise gefunden...</p>
                     </div>
                 </div>
             </div>
@@ -80,14 +80,14 @@
             <!-- Right Panel - Chat Interface -->
             <div class="right-panel">
                 <div class="chat-header">
-                    <h2 id="chat-title">Select a person to interrogate</h2>
-                    <button class="btn-small" onclick="returnToSelection()">Back to Selection</button>
+                    <h2 id="chat-title">Wählen Sie eine Person für das Verhör</h2>
+                    <button class="btn-small" onclick="returnToSelection()">Zurück zur Auswahl</button>
                 </div>
 
                 <div id="chat-container" class="chat-container">
                     <div class="welcome-message">
-                        <p>Select a suspect or witness from the left panel to begin your interrogation.</p>
-                        <p class="hint">Pay close attention to their answers - they may reveal crucial evidence.</p>
+                        <p>Wählen Sie einen Verdächtigen oder Zeugen aus dem linken Bereich, um mit dem Verhör zu beginnen.</p>
+                        <p class="hint">Achten Sie genau auf die Antworten - sie könnten wichtige Beweise enthüllen.</p>
                     </div>
                 </div>
 
@@ -96,10 +96,10 @@
                         type="text"
                         id="player-input"
                         class="chat-input"
-                        placeholder="Type your question..."
+                        placeholder="Geben Sie Ihre Frage ein..."
                         onkeypress="handleKeyPress(event)"
                     />
-                    <button class="btn-send" onclick="sendMessage()">Ask</button>
+                    <button class="btn-send" onclick="sendMessage()">Fragen</button>
                 </div>
             </div>
         </div>

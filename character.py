@@ -1,4 +1,5 @@
 from llm_connector import query_llm
+from consistency_manager import ConsistencyManager
 
 class Character:
     def __init__(self, name, role, background):
@@ -33,5 +34,14 @@ class Character:
     def respond_to(self, player_input, story_state=None):
         prompt = self.build_prompt(player_input, story_state)
         response = query_llm(prompt)
+            
+        # Konsistenzfilter
+        if story_state:
+            response = ConsistencyManager.filter_response(response, story_state)
+
         self.chat_history.append((player_input, response))
         return response
+    
+
+
+

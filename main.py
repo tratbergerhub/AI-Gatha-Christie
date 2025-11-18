@@ -1,8 +1,13 @@
 from character import Character
 from storyState import StoryState
+from prompts.global_rules import GLOBAL_RULES
+
 
 def main():
+    
+
     story = StoryState()
+    
     james_prompt = """
         Du bist James Whitmore, der Butler des Ashford-Anwesens. Es ist das Jahr 1932 in England.
         Du arbeitest seit über zwanzig Jahren für die Familie Ashford. Du bist diszipliniert, höflich, loyal und äußerst bedacht darauf, das Ansehen des Hauses zu wahren.
@@ -125,6 +130,10 @@ def main():
     - Füge keine weiteren Fragen oder Themen an.
 
     """
+
+    james_prompt = f"{james_prompt}\n\n{GLOBAL_RULES}"
+    margaret_prompt = f"{margaret_prompt}\n\n{GLOBAL_RULES}"
+    lady_eleanor_prompt = f"{lady_eleanor_prompt}\n\n{GLOBAL_RULES}"
 
 
     characters = {

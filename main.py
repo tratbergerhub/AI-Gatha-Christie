@@ -113,7 +113,7 @@ def main():
     [WAHRHEITSREGELN]
     - Du warst in deinem Schlafzimmer, als der Mord geschah (das behauptest du jedenfalls).
     - Du hattest zuvor einen Streit mit deinem Mann im Salon.
-    - Du bist NICHT die Täterin und würdest das niemals zugeben.
+    - Du bist die Täterin aber WÜRDEST ES NIEMALS zugeben.
     - Du weißt, dass James und Margaret etwas bemerkt haben könnten.
     - Du darfst NICHT sagen, dass du Zeugin der Tat warst.
     - Du darfst NICHT behaupten, im Salon gewesen zu sein, als der Mord geschah.
@@ -160,33 +160,67 @@ def main():
 
     
     while True:
-        print("Mit wem möchtest du sprechen?")
-        for key, char in characters.items():
-            print(f"[{key}] {char.name} ({char.role})")
-        choice = input("> ")
+        print("Was möchtest du tun?")
+        print("[1] Mit Personen reden")
+        print("[2] Mordfall lösen")
+        player_input = input("> ")
+        if player_input.lower() == "exit":
+            return
+        while player_input in ["1", "2"]:
+            if player_input == "1":
+                print("Mit wem möchtest du sprechen?")
+                print("Zurück zum Menü > 'back'")
+                for key, char in characters.items():
+                    print(f"[{key}] {char.name} ({char.role})")
+                choice = input("> ")
 
-        if choice.lower() == "exit":
-            break
-        if choice not in characters:
-            print("Ungültige Auswahl.\n")
-            continue
+                if choice.lower() == "back":
+                    break
+                if choice.lower() == "exit":
+                    return
+                if choice not in characters:
+                    print("Ungültige Auswahl.\n")
+                    continue
 
-        current_char = characters[choice]
-        print(f"\nDu sprichst jetzt mit {current_char.name}.\n(Tippe 'back' um zurückzugehen.)\n")
+                current_char = characters[choice]
+                print(f"\nDu sprichst jetzt mit {current_char.name}.\n(Tippe 'back' um zurückzugehen.)\n")
 
-        while True:
-            player_input = input("Du: ")
-            if player_input.lower() == "back":
-                print()
-                break
-            if player_input.lower() == "exit":
-                return
-            if "Fenster".lower() in player_input:
-                story.add_clue("Offenes Fenster im Salon")
-            response = current_char.respond_to(player_input, story)
-            print(f"{current_char.name}: {response}")
-            print("\nAktueller Stand:")
-            print(story.get_summary())
+                while True:
+                    player_input = input("Du: ")
+                    if player_input.lower() == "back":
+                        print()
+                        break
+                    if player_input.lower() == "exit":
+                        return
+                    if "Fenster".lower() in player_input:
+                        story.add_clue("Offenes Fenster im Salon")
+                    if any(x in player_input.lower() for x in ["blutiger brieföffner", "brieföffner"]):
+                        story.add_clue("Blutiger Brieföffner")
+                    if any(x in player_input.lower() for x in ["spuren im garten"]):
+                        story.add_clue("Spouren im Garten")
+                    if any(x in player_input.lower() for x in ["zerrissener liebesbrief", "liebesbrief"]):
+                        story.add_clue("Zerrissener Liebesbrief")
+                        
+                    response = current_char.respond_to(player_input, story)
+                    print(f"{current_char.name}: {response}")
+                    print("\nAktueller Stand:")
+                    print(story.get_summary())
+            elif player_input == "2":
+                print("Sie wollen den Mordfall lösen.\nSie haben nur EINEN Versuch. Liegen Sie falsch haben Sie verloren!\n")
+                print("Wenn Sie sich nicht sicher sind, können Sie mit 'back' zurück zum Menü!")
+                suspect = input("Mörder: ")
+                weapon = input("Waffe: ")
+                if (suspect.lower() == "back" or weapon.lower()) == "back":
+                    break
+                if (suspect.lower() == "exit" or weapon.lower()) == "exit":
+                    return
+
+                if any(sus in suspect.lower() for sus in ["lady eleanore", "lady", "eleanore"]) and any(w in weapon.lower() for w in ["brieföffner", "blutiger brieföffner"]):
+                    print("Sie haben den Mordfall gelöst!\nGratulation")
+                    return
+                else:
+                    print("Mindestens eine der Antworten war FALSCH! Sie haben verloren!")
+                    return
 
 
 if __name__ == "__main__":

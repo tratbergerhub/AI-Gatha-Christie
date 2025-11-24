@@ -36,8 +36,8 @@ class Character:
         response = query_llm(prompt)
             
         # Konsistenzfilter
-        if story_state:
-            response = ConsistencyManager.filter_response(response, story_state)
+        # if story_state:
+        #     response = ConsistencyManager.filter_response(response, story_state)
 
         self.chat_history.append((player_input, response))
         return response

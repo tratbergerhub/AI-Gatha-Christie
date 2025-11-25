@@ -1,28 +1,27 @@
 import os
-import importlib.util
 
 CHARACTERS_DIR = os.path.join(os.path.dirname(__file__), "characters")
 
 def load_character_prompts():
-    """
-    Lädt automatisch alle Prompt-Dateien aus prompts/characters/
-    und gibt ein Dict zurück: { 'Name': Prompt }
-    """
-    prompts = {}
+    characters = {}
 
     for filename in os.listdir(CHARACTERS_DIR):
         if filename.endswith(".py") and not filename.startswith("__"):
             path = os.path.join(CHARACTERS_DIR, filename)
-            name = filename[:-3]  # dateiname ohne .py
+            name = filename[:-3]
 
-            spec = importlib.util.spec_from_file_location(name, path)
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
+            # Datei wie ein simples Config-File laden
+            ns = {}
+            with open(path, "r", encoding="utf8") as f:
+                exec(f.read(), ns)
 
-            # Variable finden, die auf *_PROMPT endet
-            prompt_vars = [v for v in dir(module) if v.endswith("_PROMPT")]
-            if prompt_vars:
-                prompt_value = getattr(module, prompt_vars[0])
-                prompts[name.capitalize()] = prompt_value
+            # Variablen suchen
+            prompt = next((ns[v] for v in ns if v.endswith("_PROMPT")), None)
+            role   = next((ns[v] for v in ns if v.endswith("_ROLE")), None)
 
-    return prompts
+            characters[name.replace("_"," ").title()] = {
+                "prompt": prompt,
+                "role": role
+            }
+
+    return characters

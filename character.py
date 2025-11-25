@@ -37,7 +37,7 @@ class Character:
             f"\nBekannte Orte: {', '.join(known_locations)}",
             f"\nBekannte Personen: {', '.join(known_people)}",
             f"\nSpielerfrage: {player_input}",
-            "\nAntwort in 3–6 Sätzen, nur auf die Frage bezogen. Wenn unsicher, höflich ausweichen."
+            "\nAntwort in 2-4 Sätzen, nur auf die Frage bezogen. Wenn unsicher, höflich ausweichen."
         ]
         prompt = "\n".join(prompt_parts)
 

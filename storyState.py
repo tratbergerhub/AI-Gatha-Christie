@@ -26,6 +26,7 @@ class StoryState:
         self.suspicions[person] = min(100, max(0, level))
 
     def update_suspicions(self, clue):
+        return # for now now suspicions
         if clue == "Blutiger Brieföffner":
             self.set_suspicion("Lady Eleanor", self.suspicions.get("Lady Eleanor", 0) + 40)
         elif clue == "Offenes Fenster im Salon":

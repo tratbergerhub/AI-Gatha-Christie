@@ -12,16 +12,17 @@ def main():
 
     # Characters automatisch registrieren
     characters = {}
-    for idx, (name, prompt) in enumerate(loaded_prompts.items(), start=1):
-        characters[str(idx)] = Character(
+
+    for idx, (name, config) in enumerate(loaded_prompts.items(), start=1):
+            characters[str(idx)] = Character(
             name=name,
-            role="Unbekannt",  # Optional: Kann in Prompt selbst definiert werden
-            background=f"{prompt}\n\n{GLOBAL_RULES}"
+            role=config["role"], 
+            background=f"{config["prompt"]}\n\n{GLOBAL_RULES}"
         )
 
     story.register_characters(characters)
 
-    print("Willkommen Detektiv. Du kannst mit verschiedenen Personen sprechen.\n")
+    print("\nWillkommen Detektiv.\n")
     print("Tippe 'exit' zum Beenden.\n")
 
     # Hauptloop

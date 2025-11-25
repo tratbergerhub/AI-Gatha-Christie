@@ -8,8 +8,8 @@ def main_menu():
 
 
 def conversation_menu(characters, story):
-    print("Mit wem möchtest du sprechen?")
-    print("Zurück zum Menü > 'back'")
+    print("\nMit wem möchtest du sprechen?")
+    print("(Tippe 'back' um zurückzugehen.)\n")
     for key, char in characters.items():
         print(f"[{key}] {char.name} ({char.role})")
 
@@ -33,6 +33,7 @@ def conversation_menu(characters, story):
         print(f"{current_char.name}: {response}")
         print("\nAktueller Stand:")
         print(story.get_summary())
+        print("=============================================================\n")
 
 
 def solve_murder():

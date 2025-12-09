@@ -17,7 +17,7 @@ def main():
             characters[str(idx)] = Character(
             name=name,
             role=config["role"], 
-            background=f"{config["prompt"]}\n\n{GLOBAL_RULES}"
+            background = f"{config['prompt']}\n\n{GLOBAL_RULES}"
         )
 
     story.register_characters(characters)

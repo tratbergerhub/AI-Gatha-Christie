@@ -8,6 +8,7 @@ class Character:
         self.role = role
         self.background = background
         self.chat_history = []
+        self.memory_log = []  # Persönliche Memory-Facts als Vollsätze
 
     def respond_to(self, player_input, story_state):
         player_input = player_input.strip()
@@ -24,24 +25,31 @@ class Character:
         known_locations = story_state.locations
         known_clues = story_state.initial_clues + story_state.clues_found
 
-        #Priorisierte Clues für LLM-Kontext
+        # Priorisierte Clues für LLM-Kontext
         mentions = []
         for key, clue in CLUE_KEYWORDS.items():
             if key.lower() in player_input.lower() and clue not in story_state.clues_found:
                 mentions.append(clue)
 
-        #LLM-Prompt bauen
+        # Memory-Facts in den Prompt einfügen
+        if self.memory_log:
+            memory_section = "\nMemory Facts bisher:\n" + "\n".join(f" - {m}" for m in self.memory_log)
+        else:
+            memory_section = "\nMemory Facts bisher:\n - keine"
+
+        # LLM-Prompt bauen
         prompt_parts = [
             self.background,
             f"\nHinweise bisher: {', '.join(story_state.clues_found) if story_state.clues_found else 'keine'}",
             f"\nBekannte Orte: {', '.join(known_locations)}",
             f"\nBekannte Personen: {', '.join(known_people)}",
+            memory_section,
             f"\nSpielerfrage: {player_input}",
             "\nAntwort in 2-4 Sätzen, nur auf die Frage bezogen. Wenn unsicher, höflich ausweichen."
         ]
         prompt = "\n".join(prompt_parts)
 
-        #LLM abfragen mit Fallback
+        # LLM abfragen mit Fallback
         try:
             llm_response = query_llm(prompt, max_tokens=250)
             if not llm_response or llm_response.strip() == "":
@@ -50,9 +58,40 @@ class Character:
             # Lokaler Fallback
             llm_response = self.local_fallback_response(player_input, mentions, known_people, known_locations)
 
-        #Chat-Historie speichern
+        # Chat-Historie speichern
         self.chat_history.append((player_input, llm_response))
+
+        # Memory-Log aktualisieren: semantische Vollsätze
+        self.extract_memory_facts(llm_response, story_state)
+
         return llm_response
+
+    def extract_memory_facts(self, llm_response, story_state):
+        """
+        Extrahiert aus dem LLM-Text neue Fakten als natürliche Sätze und speichert sie.
+        Erkennt Orte, Personen und Hinweise.
+        """
+        sentences = [s.strip() for s in llm_response.split(".") if s.strip()]
+        for sentence in sentences:
+            added = False
+            # Clues erkennen
+            for clue in CLUE_KEYWORDS.values():
+                if clue.lower() in sentence.lower() and sentence not in self.memory_log:
+                    self.memory_log.append(sentence)
+                    added = True
+                    break
+            # Bekannte Personen erkennen
+            if not added:
+                for person in [c.split(" ")[0] for c in story_state.cast]:
+                    if person.lower() in sentence.lower() and sentence not in self.memory_log:
+                        self.memory_log.append(sentence)
+                        break
+            # Bekannte Orte erkennen
+            if not added:
+                for loc in story_state.locations:
+                    if loc.lower() in sentence.lower() and sentence not in self.memory_log:
+                        self.memory_log.append(sentence)
+                        break
 
     def local_fallback_response(self, player_input, mentions, known_people, known_locations):
         """

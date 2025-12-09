@@ -1,12 +1,16 @@
 class ConsistencyManager:
-
     @staticmethod
     def filter_response(response, story_state):
+        """
+        Schützt gegen Halluzinationen:
+        - Keine neuen Personen
+        - Keine unbekannten Orte
+        - Kurze defensive Antworten bei Unbekanntem
+        """
         # Keine neuen Personen
         for word in response.split():
             if word.istitle() and "(" not in word:
                 if all(word not in cast for cast in story_state.cast):
-                    # Nicht in bekannter Besetzung
                     if word not in story_state.locations:
                         return "Das ist mir leider nicht bekannt, Sir/Madam."
 
@@ -15,7 +19,7 @@ class ConsistencyManager:
             if loc in response:
                 return response
 
-        # komplett unpassende Räume abfangen
+        # komplett unpassende Orte
         forbidden_locations = ["Keller", "Dachboden", "Garage", "Scheune"]
         if any(loc in response for loc in forbidden_locations):
             return "Dazu kann ich leider nichts sagen, Sir/Madam."

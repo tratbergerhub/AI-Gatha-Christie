@@ -3,23 +3,12 @@ from character import Character
 from storyState import StoryState
 from prompts.global_rules import GLOBAL_RULES
 from game_menu import main_menu, conversation_menu, solve_murder
-from prompts.prompt_loader import load_character_prompts
+from prompts.prompt_loader import load_characters
 
 
 def main():
     story = StoryState()
-    loaded_prompts = load_character_prompts()
-
-    # Characters automatisch registrieren
-    characters = {}
-
-    for idx, (name, config) in enumerate(loaded_prompts.items(), start=1):
-            characters[str(idx)] = Character(
-            name=name,
-            role=config["role"], 
-            background = f"{config['prompt']}\n\n{GLOBAL_RULES}"
-        )
-
+    characters = load_characters()
     story.register_characters(characters)
 
     print("\nWillkommen Detektiv.\n")

@@ -16,6 +16,13 @@ def conversation_menu(characters, story):
     choice = input("> ").lower()
     if choice in ["back", "exit"]:
         return choice
+
+    try:
+        choice = int(choice)
+    except ValueError:
+        print("Ungültige Eingabe. Bitte eine Zahl eingeben.\n")
+        return None
+
     if choice not in characters:
         print("Ungültige Auswahl.\n")
         return None
@@ -34,6 +41,7 @@ def conversation_menu(characters, story):
         print("\nAktueller Stand:")
         print(story.get_summary())
         print("=============================================================\n")
+
 
 
 def solve_murder():

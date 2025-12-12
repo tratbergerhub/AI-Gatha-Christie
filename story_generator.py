@@ -1,45 +1,33 @@
-import json
-from llm_connector import query_llm
+from character import Character
+from storyState import StoryState
 
-STORY_GEN_PROMPT = """
-Erzeuge EINEN neuen Murder-Mystery-Fall mit GENAU dieser JSON-Struktur:
+def build_story_from_case(case):
+    story = StoryState()
+    story.location = case.location
+    story.clues_found = []
+    story.initial_clues = case.clues
 
-{
- "setting": "...",
- "victim": "...",
- "weapon": "...",
- "solution": {
-    "killer": "...",
-    "location": "...",
-    "weapon": "..."
- },
- "locations": ["...", "..."],
- "suspects": [
-    {
-        "name": "...",
-        "role": "...",
-        "prompt": "Kompletter LLM-Systemprompt für diese Figur."
-    },
-    { ... },
-    { ... }
- ]
-}
+    characters = {}
 
-Regeln:
-- 3 Verdächtige.
-- Alle müssen im selben Setting spielen.
-- Die Lösung muss konsistent sein.
-- Keine Meta-Kommentare.
-- Prompt muss für direkte Nutzung in Character.background geeignet sein.
-"""
+    for idx, suspect in enumerate(case.suspects, start=1):
+        profile = {
+            "name": suspect.name,
+            "role": suspect.role,
+            "personality": ["angespannt", "defensiv"],
+            "speech_style": {"tone": "zurückhaltend"},
+            "truths": suspect.truths,
+            "lies_or_omissions": suspect.lies,
+            "secrets": suspect.secrets,
+            "motive": suspect.motive,
+            "behavior_rules": {
+                "no_confession": True,
+                "avoid_direct_accusations": True,
+                "does_not_invent_facts": True
+            },
+            "conversation_guidance": {}
+        }
 
-class StoryGenerator:
+        characters[idx] = Character(profile)
 
-    @staticmethod
-    def generate():
-        raw = query_llm(STORY_GEN_PROMPT, max_tokens=1800)
-        try:
-            story = json.loads(raw)
-        except:
-            raise ValueError("StoryGenerator: LLM hat kein valides JSON geliefert.")
-        return story
+    story.register_characters(characters)
+    return story, characters

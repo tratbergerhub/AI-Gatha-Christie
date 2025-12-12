@@ -1,9 +1,11 @@
 import sys
+from new_case import generate_new_case
 
 def main_menu():
     print("Was möchtest du tun?")
     print("[1] Mit Personen reden")
     print("[2] Mordfall lösen")
+    print("[3] Neuen Fall generieren")
     return input("> ").lower()
 
 
@@ -43,7 +45,6 @@ def conversation_menu(characters, story):
         print("=============================================================\n")
 
 
-
 def solve_murder():
     print("Sie wollen den Mordfall lösen.")
     print("Sie haben nur EINEN Versuch!\n")
@@ -68,3 +69,14 @@ def solve_murder():
         print("Mindestens eine der Antworten war falsch. Sie haben verloren.")
 
     return "finish"
+
+
+def generate_case_menu():
+    """
+    Menüpunkt für einen neuen Fall.
+    Ersetzt die aktuelle Story und Charaktere durch einen frisch generierten Fall.
+    """
+    print("\nGeneriere einen neuen Fall...")
+    case, story, characters = generate_new_case()
+    print("Neuer Fall erstellt!\n")
+    return story, characters

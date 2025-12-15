@@ -32,11 +32,8 @@ class StoryGenerator:
 
         # --- SCHRITT 1: BLUEPRINT ---
         print("1. Erfinde Szenario (Blueprint)...")
-        # Random Theme Injection (optional, damit es nicht immer Mars ist)
-        themes = ["U-Boot (1940)", "Mars (2050)", "Kloster (1400)", "Villa (1920)"]
-        forced = random.choice(themes)
         
-        bp_prompt = PROMPT_CREATE_BLUEPRINT + f"\n\nSETTING VORGABE: {forced}"
+        bp_prompt = PROMPT_CREATE_BLUEPRINT
         raw_bp = query_llm(bp_prompt, temp=0.9)
         
         if not raw_bp: # TIMEOUT CHECK

@@ -17,3 +17,24 @@ def load_characters():
             characters[i + 1] = char
 
     return characters
+
+
+BASE_DIR = os.path.dirname(__file__) # Das ist der Ordner "prompts"
+
+def load_story_data():
+    """
+    Lädt die story.json aus dem prompts-Ordner.
+    """
+    # Da dieses Skript schon im "prompts" Ordner liegt, ist der Pfad einfach:
+    path = os.path.join(BASE_DIR, "story.json")
+    
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data
+    except FileNotFoundError:
+        print(f"FEHLER: Die Datei {path} wurde nicht gefunden.")
+        return None
+    except json.JSONDecodeError:
+        print(f"FEHLER: Die Datei {path} ist kein gültiges JSON.")
+        return None

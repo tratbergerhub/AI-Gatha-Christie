@@ -9,11 +9,12 @@ HEADERS = {
     "Authorization": f"Bearer {TOKEN}",
 }
 
-def query_llm(prompt, max_tokens=300):
+def query_llm(prompt, temp, max_tokens=300):
     payload = {
         "model": MODEL,
         "messages": [{"role":"user","content": prompt}],
         "max_tokens": max_tokens,
+        "temperature": temp
     }
 
     try:

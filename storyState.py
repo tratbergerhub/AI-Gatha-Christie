@@ -9,9 +9,15 @@ class StoryState:
         self.initial_clues = [
         ]
         self.memory = []  # globale Fakten
+        self.solution_killer = None
+        self.solution_weapon = None
 
     def register_characters(self, characters: dict):
         self.cast = [f"{char.name} ({char.role})" for char in characters.values()]
+        for char in characters.values():
+            if getattr(char, "is_murderer", False): # Assuming you add this attribute
+                self.solution_killer = char.name.lower()
+                self.solution_weapon = getattr(char, "murder_weapon", "").lower()
 
     def auto_add_clues(self, player_input):
         from clues import detect_clues

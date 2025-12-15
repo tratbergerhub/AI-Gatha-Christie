@@ -44,11 +44,7 @@
       "traits": ["kühl", "entschlossen", "scharfsinnig"]
     }
   ],
-  "player_objective": [
-    "Finde den Täter",
-    "Ermittle die wahre Tatwaffe",
-    "Entlarve Widersprüche und Lügen"
-  ],
+  "player_objective": ["Finde den Täter", "Entlarve Widersprüche und Lügen"],
   "presentation": {
     "style": "fallakte",
     "intro_text": "In der Nacht vom 14. Dezember wurde Lord Reginald Ashford tot in seinem Arbeitszimmer aufgefunden. \nDer Tod erfolgte vermutlich zwischen 22:45 und 23:00 Uhr. Die Polizei wurde zurückgezogen. Die Ermittlungen ruhen. \n            Ihre Aufgabe: herausfinden, was wirklich geschehen ist. Die inoffizielle Fallakte enthält folgende Beobachtungen: \n            - Zersplitterte Glaskaraffe auf dem Teppich \n            - Blutiges Küchenmesser nahe der Leiche (nicht die Tatwaffe) \n            - Verkohlte Briefreste im Kamin \n            - Tür war nicht verschlossen (untypisch) \n            Drei Personen befanden sich zur Tatzeit im Haus: \n            James Whitmore (Butler), Albert Greaves (Gärtner), Lady Eleanor Ashford (Ehefrau). \n            Alle drei beteuern ihre Unschuld. Doch ihre Aussagen widersprechen sich. \n            Wer sagt die Wahrheit? Wer schützt sich selbst? Und wer trägt Schuld an diesem Mord? \n            Sie werden keine Geständnisse hören. Doch ein falsches Wort kann sie verraten. \n            Ihre Aufgabe: Finden Sie den Täter, ermitteln Sie die wahre Tatwaffe, entlarven Sie Widersprüche, Halbwahrheiten und gezielte Täuschungen. \n            Die Wahrheit liegt irgendwo zwischen Asche, Glas und Schweigen. Beginnen Sie Ihre Ermittlungen.\n "

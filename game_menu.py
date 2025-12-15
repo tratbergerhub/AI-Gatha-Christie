@@ -40,35 +40,56 @@ def conversation_menu(characters, story):
         story.auto_add_clues(player_input)
         response = current_char.respond_to(player_input, story)
         print(f"{current_char.name}: {response}")
-        print("\nAktueller Stand:")
-        print(story.get_summary())
+        # print("\nAktueller Stand:")
+        # print(story.get_summary())
         print("=============================================================\n")
 
 
-def solve_murder():
+def solve_murder(characters):
     print("Sie wollen den Mordfall lösen.")
     print("Sie haben nur EINEN Versuch!\n")
     print("Mit 'back' zurück zum Menü.")
 
-    suspect = input("Mörder: ").lower()
-    weapon = input("Waffe: ").lower()
+    # 1. Get User Input
+    user_suspect = input("Wer ist der Mörder? ").lower().strip()
+    if user_suspect == "back": return "back"
+    if user_suspect == "exit": return "exit"
 
-    if "back" in [suspect, weapon]:
+
+
+    # 2. Find the REAL Killer and Weapon from loaded data
+    real_killer = None
+
+    for char in characters.values():
+        # We look for the flag we added to the JSON
+        if getattr(char, "is_murderer", False): 
+            real_killer = char
+            break
+    
+    if not real_killer:
+        print("Fehler: Kein Mörder in den Daten definiert!")
         return "back"
-    if "exit" in [suspect, weapon]:
-        return "exit"
 
-    solved = (
-        any(s in suspect for s in ["lady eleanore", "lady", "eleanore"]) and
-        any(w in weapon for w in ["brieföffner", "blutiger brieföffner"])
-    )
-
-    if solved:
-        print("Sie haben den Mordfall gelöst!\nGratulation!")
+    # 3. Check if User is Correct (Fuzzy Matching)
+    # We check if the user's input appears inside the killer's name (e.g. "James" in "James Whitmore")
+    
+    suspect_correct = user_suspect in real_killer.name.lower() or user_suspect in real_killer.role.lower()
+    
+    # 4. Result
+    if suspect_correct:
+        print("\n------------------------------------------------")
+        print("GRATULATION! SIE HABEN DEN FALL GELÖST!")
+        print(f"Es war {real_killer.name}.")
+        print("------------------------------------------------\n")
+        return "finish"
     else:
-        print("Mindestens eine der Antworten war falsch. Sie haben verloren.")
-
-    return "finish"
+        print("\n------------------------------------------------")
+        print("Das ist leider FALSCH.")
+        if not suspect_correct:
+            print(f"Sie haben die falsche Person verdächtigt.")
+        print("Der Mörder entkommt...")
+        print("------------------------------------------------\n")
+        return "finish"
 
 
 def generate_case_menu():

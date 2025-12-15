@@ -44,7 +44,7 @@ def validate_response(response, character, player_input: str, story_state: Story
     prompt = "\n".join(prompt_parts)
 
     try:
-        raw_output = query_llm(prompt, max_tokens=300)
+        raw_output = query_llm(prompt, 0.0, max_tokens=300)
         parsed = json.loads(raw_output)
         return parsed
     except Exception as e:

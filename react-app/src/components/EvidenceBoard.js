@@ -1,11 +1,13 @@
-import React from 'react';
+import React from "react";
 
-function EvidenceBoard({ clues }) {
+// Wir setzen 'clues = []' als Standardwert, falls die API noch lädt oder null zurückgibt.
+function EvidenceBoard({ clues = [] }) {
   return (
     <div className="evidence-board">
       <h3 className="evidence-title">Gesammelte Beweise</h3>
       <div className="clues-list">
-        {!clues || clues.length === 0 ? (
+        {/* Die Logik bleibt gleich: Wenn leer, zeige Platzhalter */}
+        {clues.length === 0 ? (
           <p className="no-clues">Noch keine Beweise gefunden...</p>
         ) : (
           clues.map((clue, index) => (

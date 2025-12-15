@@ -15,14 +15,25 @@ class StoryState:
         self.deduction_engine = None
 
 
-    def register_characters(self, characters: dict):
-        self.cast = [f"{char.name} ({char.role})" for char in characters.values()]
-        # suspect_names = [char.name for char in characters.values()]
-        # self.deduction_engine = DeductionEngine(suspect_names)
-        for char in characters.values():
-            if getattr(char, "is_murderer", False): # Assuming you add this attribute
-                self.solution_killer = char.name.lower()
-                self.solution_weapon = getattr(char, "murder_weapon", "").lower()
+    def register_characters(self, characters):
+            # 1. Adapter: Egal ob Dict oder Liste, wir machen eine Liste draus
+            if isinstance(characters, dict):
+                char_list = list(characters.values())
+            elif isinstance(characters, list):
+                char_list = characters
+            else:
+                char_list = []
+
+            # 2. Cast-Liste für das LLM erstellen
+            self.cast = [f"{char.name} ({char.role})" for char in char_list]
+
+            # 3. Mörder identifizieren (DAS IST DEIN CODE, ABER ANGEPASST)
+            # WICHTIG: Wir loopen hier über 'char_list', NICHT über 'characters.values()'
+            for char in char_list:
+                if getattr(char, "is_murderer", False):
+                    self.solution_killer = char.name.lower()
+                    self.solution_weapon = getattr(char, "murder_weapon", "unbekannt").lower()
+                    print(f"[StoryState] Mörder registriert: {self.solution_killer}")
 
     def auto_add_clues(self, player_input):
         new_clues = detect_clues(player_input)

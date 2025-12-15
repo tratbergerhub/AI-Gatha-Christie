@@ -1,33 +1,48 @@
-import React from 'react';
+import React from "react";
 
-function IntroScreen({ onStart }) {
+// Wir empfangen jetzt title, introText und setting als Props
+function IntroScreen({ onStart, title, introText, setting }) {
   return (
     <div className="screen active">
       <div className="newspaper">
         <div className="newspaper-header">
-          <h1 className="newspaper-title">DIE SUSSEX CHRONIK</h1>
-          <p className="newspaper-date">Sussex, England - Herbst 1932</p>
+          {/* Da wir nicht mehr immer in Sussex sind, machen wir den Titel generisch */}
+          <h1 className="newspaper-title">DIE CHRONIK</h1>
+
+          {/* Hier kommt das Setting hin (z.B. "Mars Station - 2050" oder "London - 1890") */}
+          <p className="newspaper-date">{setting || "Lade Umgebung..."}</p>
         </div>
+
         <div className="newspaper-content">
-          <h2 className="headline">TRAGÖDIE BEI ASHFORD MANOR</h2>
+          {/* Hier kommt der Titel der Story hin (z.B. "MORD IM U-BOOT") */}
+          <h2 className="headline">
+            {title ? title.toUpperCase() : "LADE FALLAKTE..."}
+          </h2>
+
+          {/* Hier kommt der lange Text vom LLM */}
           <p className="article">
-            Lord Ashford wurde gestern Abend tot im Salon seines Anwesens aufgefunden.
-            Die Umstände sind unklar, und die örtliche Polizei hat die Unterstützung
-            eines erfahrenen Detektivs angefordert, um das Hauspersonal und die
-            Familienmitglieder zu befragen.
+            {introText ||
+              "Verbindung zum Archiv wird hergestellt... Bitte warten Sie einen Moment."}
           </p>
-          <p className="article">
-            Als ermittelnder Detektiv müssen Sie drei Personen befragen, die in der
-            Tatnacht auf dem Anwesen anwesend waren: James Whitmore (der Butler),
-            Margaret Greenfield (die Gärtnerin) und Lady Eleanor Ashford (die Witwe).
-          </p>
+
+          {/* Der Footer bleibt gleich, weil er generisch genug ist */}
           <p className="article-footer">
-            Ihre scharfsinnigen Ermittlungsfähigkeiten sind gefragt, um die Wahrheit
-            hinter dieser höchst mysteriösen Angelegenheit aufzudecken.
+            Ihre scharfsinnigen Ermittlungsfähigkeiten sind gefragt, um die
+            Wahrheit hinter dieser höchst mysteriösen Angelegenheit aufzudecken.
           </p>
         </div>
-        <button className="btn-vintage" onClick={onStart}>
-          Ermittlung Beginnen
+
+        <button
+          className="btn-vintage"
+          onClick={onStart}
+          // Button deaktivieren, solange keine Daten da sind
+          disabled={!title}
+          style={{
+            opacity: title ? 1 : 0.5,
+            cursor: title ? "pointer" : "not-allowed",
+          }}
+        >
+          {title ? "Ermittlung Beginnen" : "Lade..."}
         </button>
       </div>
     </div>

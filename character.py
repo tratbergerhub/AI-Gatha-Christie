@@ -37,6 +37,14 @@ class Character:
         # 7. Runtime State
         self.chat_history = []
 
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "role": self.role,
+            "description": f"{self.name} ist {self.role}. {self.persona.get('inner_motive', '')[:100]}...",
+        }
+
     def format_relationships_for_prompt(self):
         """Wandelt das Beziehungs-Dict in fließenden Text um."""
         if not self.relationships: return ""

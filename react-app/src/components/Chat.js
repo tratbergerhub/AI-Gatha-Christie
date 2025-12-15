@@ -1,27 +1,35 @@
-import React, { useState, useRef, useEffect } from 'react';
-import ChatMessage from './ChatMessage';
+import React, { useState, useRef, useEffect } from "react";
+import ChatMessage from "./ChatMessage";
 
-function Chat({ currentCharacter, onSendMessage, messages, isProcessing }) {
-  const [inputValue, setInputValue] = useState('');
+function Chat({
+  currentCharacter,
+  onSendMessage,
+  messages = [],
+  isProcessing,
+}) {
+  const [inputValue, setInputValue] = useState("");
   const chatContainerRef = useRef(null);
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+      chatContainerRef.current.scrollTop =
+        chatContainerRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isProcessing]); // Scrollt auch, wenn der Lade-Indikator erscheint
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    // Verhindert das Neuladen der Seite, falls es in einem Formular ist
+    if (e) e.preventDefault();
+
     if (inputValue.trim() && !isProcessing) {
       onSendMessage(inputValue.trim());
-      setInputValue('');
+      setInputValue("");
     }
   };
 
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !isProcessing) {
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !isProcessing) {
       handleSubmit(e);
     }
   };
@@ -32,6 +40,8 @@ function Chat({ currentCharacter, onSendMessage, messages, isProcessing }) {
         {messages.map((msg, index) => (
           <ChatMessage key={index} message={msg} />
         ))}
+
+        {/* Lade-Animation (3 Punkte) */}
         {isProcessing && (
           <div className="typing-indicator">
             <span></span>
@@ -48,8 +58,9 @@ function Chat({ currentCharacter, onSendMessage, messages, isProcessing }) {
           placeholder="Geben Sie Ihre Frage ein..."
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          onKeyPress={handleKeyPress}
+          onKeyDown={handleKeyDown} // Besser als onKeyPress
           disabled={isProcessing}
+          autoFocus // Fokus direkt ins Feld setzen
         />
         <button
           className="btn-send"

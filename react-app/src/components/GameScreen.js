@@ -1,87 +1,143 @@
-import React from 'react';
-import CharacterCard from './CharacterCard';
-import EvidenceBoard from './EvidenceBoard';
-import Chat from './Chat';
-
-const CHARACTERS = [
-  {
-    id: 'james',
-    fullName: 'James Whitmore',
-    role: 'Butler',
-    initial: 'J',
-    greeting: 'Guten Tag, Sir/Madam. Ich stehe zu Ihrer Verfügung. Wie kann ich Ihnen bei Ihren Ermittlungen behilflich sein?'
-  },
-  {
-    id: 'margaret',
-    fullName: 'Margaret Greenfield',
-    role: 'Gärtnerin',
-    initial: 'M',
-    greeting: 'Detektiv. Ich nehme an, Sie wollen mir ein paar Fragen stellen. Dann legen Sie mal los.'
-  },
-  {
-    id: 'eleanor',
-    fullName: 'Lady Eleanor Ashford',
-    role: 'Hausherrin',
-    initial: 'E',
-    greeting: 'Detektiv. Ich vertraue darauf, dass Sie diese Untersuchung mit äußerster Diskretion durchführen werden. Was möchten Sie wissen?'
-  }
-];
+import React, { useState } from "react";
+import CharacterCard from "./CharacterCard";
+import Chat from "./Chat";
+// EvidenceBoard Import LÖSCHEN
 
 function GameScreen({
-  currentCharacter,
+  characters = [],
+  currentCharacterId,
   onSelectCharacter,
   onReturnToSelection,
   messages,
   onSendMessage,
-  clues,
-  isProcessing
+  isProcessing,
+  // NEUE PROPS:
+  onSolveCase, // Funktion zum Lösen
+  onNewGame, // Funktion für neues Spiel
+  gameResult, // Ergebnis (null, 'win', 'lose')
 }) {
-  const selectedChar = CHARACTERS.find(c => c.id === currentCharacter);
+  const selectedChar = characters.find((c) => c.id === currentCharacterId);
+
+  // Kleines State für das "Anklage"-Menü
+  const [showAccuseMenu, setShowAccuseMenu] = useState(false);
 
   return (
     <div className="screen active">
       <div className="game-container">
-        {/* Left Panel - Character Selection */}
+        {/* --- LINKES PANEL --- */}
         <div className="left-panel">
-          <h2 className="panel-title">Verdächtige & Zeugen</h2>
+          <h2 className="panel-title">Verdächtige</h2>
+
           <div className="character-list">
-            {CHARACTERS.map((character) => (
+            {characters.map((character) => (
               <CharacterCard
                 key={character.id}
-                character={character}
-                isActive={currentCharacter === character.id}
-                onSelect={() => onSelectCharacter(character)}
+                character={{
+                  ...character,
+                  fullName: character.name,
+                  initial: character.name.charAt(0),
+                }}
+                isActive={currentCharacterId === character.id}
+                onSelect={() => onSelectCharacter(character.id)}
               />
             ))}
           </div>
-          <EvidenceBoard clues={clues} />
+
+          {/* HIER WAR FRÜHER DAS EVIDENCE BOARD */}
+
+          {/* NEU: ACTION BEREICH (Ganz unten links) */}
+          <div
+            className="action-area"
+            style={{
+              marginTop: "auto",
+              paddingTop: "20px",
+              borderTop: "1px solid #ccc",
+            }}
+          >
+            {/* Fall 1: Spiel läuft noch */}
+            {!gameResult && (
+              <>
+                {!showAccuseMenu ? (
+                  <button
+                    className="btn-solve"
+                    onClick={() => setShowAccuseMenu(true)}
+                  >
+                    FALL LÖSEN ⚖️
+                  </button>
+                ) : (
+                  <div className="accuse-menu">
+                    <h3>Wen klagen Sie an?</h3>
+                    {characters.map((char) => (
+                      <button
+                        key={char.id}
+                        className="btn-accuse-option"
+                        onClick={() => {
+                          if (
+                            window.confirm(
+                              `Sind Sie sicher, dass ${char.name} der Mörder ist?`
+                            )
+                          ) {
+                            onSolveCase(char.id);
+                            setShowAccuseMenu(false);
+                          }
+                        }}
+                      >
+                        {char.name}
+                      </button>
+                    ))}
+                    <button
+                      className="btn-cancel"
+                      onClick={() => setShowAccuseMenu(false)}
+                    >
+                      Abbrechen
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Fall 2: Spiel ist vorbei (Gewonnen oder Verloren) */}
+            {gameResult && (
+              <div className={`result-box ${gameResult}`}>
+                <h3>
+                  {gameResult === "win" ? "🏆 GEWONNEN!" : "💀 VERLOREN!"}
+                </h3>
+                <button className="btn-new-game" onClick={onNewGame}>
+                  Neuen Fall generieren 🔄
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Right Panel - Chat Interface */}
+        {/* --- RECHTES PANEL (Bleibt gleich) --- */}
         <div className="right-panel">
           <div className="chat-header">
             <h2 id="chat-title">
-              {currentCharacter
-                ? `Verhör: ${selectedChar?.fullName}`
-                : 'Wählen Sie eine Person für das Verhör'}
+              {selectedChar
+                ? `Verhör: ${selectedChar.name}`
+                : "Wählen Sie eine Person"}
             </h2>
-            {currentCharacter && (
+            {selectedChar && (
               <button className="btn-small" onClick={onReturnToSelection}>
-                Zurück zur Auswahl
+                Zurück
               </button>
             )}
           </div>
 
-          {!currentCharacter ? (
+          {!selectedChar ? (
             <div className="chat-container">
               <div className="welcome-message">
-                <p>Wählen Sie einen Verdächtigen oder Zeugen aus dem linken Bereich, um mit dem Verhör zu beginnen.</p>
-                <p className="hint">Achten Sie genau auf die Antworten - sie könnten wichtige Beweise enthüllen.</p>
+                <p>Befragen Sie die Verdächtigen.</p>
+                <p>
+                  Wenn Sie genug Beweise haben, klicken Sie links auf "FALL
+                  LÖSEN".
+                </p>
               </div>
             </div>
           ) : (
             <Chat
-              currentCharacter={currentCharacter}
+              currentCharacter={selectedChar.id}
               onSendMessage={onSendMessage}
               messages={messages}
               isProcessing={isProcessing}
@@ -94,4 +150,3 @@ function GameScreen({
 }
 
 export default GameScreen;
-export { CHARACTERS };

@@ -31,12 +31,32 @@ function GameScreen({
   currentCharacter,
   onSelectCharacter,
   onReturnToSelection,
+  onReturnToMenu,
   messages,
   onSendMessage,
   clues,
   isProcessing
 }) {
   const selectedChar = CHARACTERS.find(c => c.id === currentCharacter);
+
+  const handleSelectCharacter = (character) => {
+    if (window.playSound) window.playSound.characterSelect();
+    if (window.playSound) {
+      // Play door open sound after a short delay for character entrance
+      setTimeout(() => window.playSound.doorOpen(), 300);
+    }
+    onSelectCharacter(character);
+  };
+
+  const handleReturnToSelection = () => {
+    if (window.playSound) window.playSound.buttonClick();
+    onReturnToSelection();
+  };
+
+  const handleReturnToMenu = () => {
+    if (window.playSound) window.playSound.buttonClick();
+    onReturnToMenu();
+  };
 
   return (
     <div className="screen active">
@@ -50,7 +70,7 @@ function GameScreen({
                 key={character.id}
                 character={character}
                 isActive={currentCharacter === character.id}
-                onSelect={() => onSelectCharacter(character)}
+                onSelect={() => handleSelectCharacter(character)}
               />
             ))}
           </div>
@@ -65,18 +85,23 @@ function GameScreen({
                 ? `Verhör: ${selectedChar?.fullName}`
                 : 'Wählen Sie eine Person für das Verhör'}
             </h2>
-            {currentCharacter && (
-              <button className="btn-small" onClick={onReturnToSelection}>
-                Zurück zur Auswahl
+            <div className="header-buttons">
+              {currentCharacter && (
+                <button className="btn-small" onClick={handleReturnToSelection}>
+                  Zurück zur Auswahl
+                </button>
+              )}
+              <button className="btn-small btn-menu" onClick={handleReturnToMenu}>
+                📋 Hauptmenü
               </button>
-            )}
+            </div>
           </div>
 
           {!currentCharacter ? (
             <div className="chat-container">
               <div className="welcome-message">
-                <p>Wählen Sie einen Verdächtigen oder Zeugen aus dem linken Bereich, um mit dem Verhör zu beginnen.</p>
-                <p className="hint">Achten Sie genau auf die Antworten - sie könnten wichtige Beweise enthüllen.</p>
+                <p>Wähle einen Verdächtigen oder Zeugen aus dem linken Bereich, um mit dem Verhör zu beginnen.</p>
+                <p className="hint">Achte genau auf die Antworten - sie könnten wichtige Beweise enthüllen.</p>
               </div>
             </div>
           ) : (

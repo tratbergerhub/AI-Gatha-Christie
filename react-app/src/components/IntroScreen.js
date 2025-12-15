@@ -1,6 +1,11 @@
 import React from 'react';
 
 function IntroScreen({ onStart }) {
+  const handleStart = () => {
+    if (window.playSound) window.playSound.buttonClick();
+    onStart();
+  };
+
   return (
     <div className="screen active">
       <div className="newspaper">
@@ -26,7 +31,7 @@ function IntroScreen({ onStart }) {
             hinter dieser höchst mysteriösen Angelegenheit aufzudecken.
           </p>
         </div>
-        <button className="btn-vintage" onClick={onStart}>
+        <button className="btn-vintage" onClick={handleStart}>
           Ermittlung Beginnen
         </button>
       </div>

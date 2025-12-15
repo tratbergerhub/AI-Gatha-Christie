@@ -15,6 +15,7 @@ function Chat({ currentCharacter, onSendMessage, messages, isProcessing }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (inputValue.trim() && !isProcessing) {
+      if (window.playSound) window.playSound.sendMessage();
       onSendMessage(inputValue.trim());
       setInputValue('');
     }

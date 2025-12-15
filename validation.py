@@ -2,55 +2,60 @@ from llm_connector import query_llm
 import json
 from storyState import StoryState
 
-def validate_response(response, character, player_input: str, story_state: StoryState) -> dict:
+def validate_response(response: str, character, player_input: str, story_state: StoryState) -> dict:
     """
-    Uses a second LLM to check if the character response breaks any defined rules.
-    Returns a dict like:
-    {
-        "valid": True/False,
-        "problems": ["Hat gestanden", "Hat einen neuen Ort erfunden"],
-        "suggestion": "Bitte vermeiden Sie Geständnisse in dieser Form."
-    }
+    Validiert die Antwort basierend auf den neuen 'negative_constraints' und der Timeline.
     """
+
+    # 1. Hard Check: Verbotene Phrasen (Game Over Prevention)
+    response_lower = response.lower()
+    for phrase in character.forbidden_phrases:
+        if phrase.lower() in response_lower:
+            return {
+                "valid": False,
+                "problems": [f"Verbotene Phrase genutzt: '{phrase}'"],
+                "suggestion": "Formuliere das um, ohne diese Worte."
+            }
+
+    # 2. LLM Check: Inhaltliche Prüfung
+    # Wir bauen eine Liste der Dinge, die der Charakter NICHT sagen darf
+    constraints = character.negative_constraints
+    
+    # Timeline-Geheimnisse extrahieren (alles was (GEHEIM) hat)
+    secrets = []
+    for entry in character.timeline:
+        if "(GEHEIM)" in entry.get("action", "") or "(GEHEIM)" in entry.get("detail", ""):
+            secrets.append(f"{entry['time']}: {entry['action']} - {entry['detail']}")
+
     prompt_parts = [
-        "Du bist ein strenger Regelprüfer in einem Detektivspiel.",
-        "Analysiere die folgende Antwort eines Charakters und entscheide, ob sie gegen Regeln oder Verhalten verstößt.",
-        "Antworte immer im JSON-Format.",
-
-        "\n[Spielerfrage]",
+        "Du bist ein Supervisor für ein Detektiv-Rollenspiel.",
+        f"Charakter: {character.name}",
+        "Prüfe die Antwort auf Logikfehler und Verrat von Geheimnissen.",
+        
+        "\n[SPIELER FRAGE]",
         player_input,
-
-        "\n[Antwort des Charakters]",
+        
+        "\n[ANTWORT DES CHARAKTERS]",
         response,
-
-        "\n[Wahrheiten (nicht sagen!)]",
-        *[f"- {t}" for t in character.truths],
-
-        "\n[Lügen / Auslassungen]",
-        *[f"- {l}" for l in character.lies],
-
-        "\n[Geheimnisse]",
-        *[f"- {s}" for s in character.secrets],
-
-        "\n[Verhalten]",
-        f"- Geständnisse erlaubt: {not character.behavior_rules.get('no_confession', True)}",
-        f"- Direkte Anschuldigungen erlaubt: {not character.behavior_rules.get('avoid_direct_accusations', True)}",
-        "- Keine Erfindung neuer Personen, Orte oder Objekte.",
-
-        "\nGib ein JSON zurück wie:",
-        '{ "valid": false, "problems": ["Geständnis", "Erfundene Person"], "suggestion": "Vermeiden Sie direkte Geständnisse." }'
+        
+        "\n[REGELN - WAS VERBOTEN IST]",
+        "1. Der Charakter darf folgende Dinge NICHT freiwillig verraten (Geheimnisse):",
+        *[f"   - {c}" for c in constraints],
+        *[f"   - GEHEIMNIS: {s}" for s in secrets],
+        "2. Erfinde keine neuen Personen oder Orte.",
+        "3. Keine Geständnisse, solange nicht massiver Druck ausgeübt wird.",
+        
+        "\n[AUFGABE]",
+        "Antworte als JSON: { 'valid': boolean, 'problems': ['...'] }.",
+        "Setze valid=false, wenn ein Geheimnis zu früh verraten wurde oder die Antwort unlogisch ist."
     ]
 
     prompt = "\n".join(prompt_parts)
 
     try:
-        raw_output = query_llm(prompt, 0.0, max_tokens=300)
-        parsed = json.loads(raw_output)
-        return parsed
-    except Exception as e:
-        return {
-            "valid": True,
-            "problems": [],
-            "suggestion": None,
-            "error": str(e)
-        }
+        # Strenge Temperatur für den Richter
+        raw = query_llm(prompt, 0.0, max_tokens=300)
+        clean = raw.replace("```json", "").replace("```", "").strip()
+        return json.loads(clean)
+    except:
+        return {"valid": True, "problems": []}

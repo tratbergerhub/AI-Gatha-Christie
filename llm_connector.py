@@ -9,7 +9,7 @@ HEADERS = {
     "Authorization": f"Bearer {TOKEN}",
 }
 
-def query_llm(prompt, temp, max_tokens=300):
+def query_llm(prompt, temp, max_tokens=400):
     payload = {
         "model": MODEL,
         "messages": [{"role":"user","content": prompt}],
@@ -18,7 +18,7 @@ def query_llm(prompt, temp, max_tokens=300):
     }
 
     try:
-        response = requests.post(f"{BASE}/v1/chat/completions", json=payload, headers=HEADERS, timeout=10)
+        response = requests.post(f"{BASE}/v1/chat/completions", json=payload, headers=HEADERS, timeout=(10, 120))
         response.raise_for_status()
         data = response.json()
         if "choices" in data:

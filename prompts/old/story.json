@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Die Asche von Ashford",
+    "author": "AI Crime Writer",
+    "setting_year": "1930er",
+    "difficulty": "Schwer"
+  },
+  "presentation": {
+    "intro_header": "AKTE 104: DER MORD AN LORD ASHFORD",
+    "intro_text": "Inspector, willkommen in der Hölle von Ashford Manor. Draußen tobt eine biblische Sintflut, die versucht, dieses Haus von der Karte zu waschen. Drinnen riecht es nach altem Geld, Angst und dem metallischen Kupfergeruch von Blut.\n\nLord Reginald Ashford wurde in seiner Bibliothek gefunden – sein Schädel zertrümmert mit dem Sockel eines Globus, stranguliert mit Seide. Es sieht aus wie eine Hinrichtung. Drei Personen befinden sich im Haus: Der verbitterte Butler, die vernachlässigte Ehefrau und der traumatisiert Gärtner.\n\nBevor Sie die Verhöre beginnen, prägen Sie sich den Bericht der Spurensicherung ein. Diese drei Dinge sind unbestreitbare Fakten in einem Haus voller Lügen:\n\n1. DIE EINGEFRORENE ZEIT\nDie schwere Standuhr wurde im Kampf umgestoßen. Das Glas ist zersplittert, das Pendel arretiert. Die Zeiger stehen unbeweglich auf exakt 23:14 Uhr.\n\n2. DIE UNMÖGLICHE SPUR\nEine Spur aus rotem Lehm (nur im Rosengarten zu finden) führt von der Leiche zur offenen Terrassentür HINAUS. Aber: Der Boden um den Zimmereingang und den Schreibtisch ist makellos sauber. Es führen keine schmutzigen Fußabdrücke in den Raum HINEIN.\n\n3. DIE KALTE ASCHE\nObwohl das Fenster zur Terrasse offen stand und der Sturm hereinwehte, ist das Feuer im Kamin vollständig erloschen. Die Asche ist kalt und trocken. Seit mindestens vier Stunden hat niemand Holz nachgelegt.\n\nFinden Sie den Widerspruch. Finden Sie den Mörder.",
+    "solution_header": "FALL GELÖST: DIE WAHRHEIT",
+    "solution_text": "Der Mörder ist JAMES WHITMORE, der Butler.\n\nDAS MOTIV:\nEs war eine Tat aus purer Existenzangst. Lord Ashford hatte entdeckt, dass James die Haushaltsbücher fälschte und Geld unterschlug. Er drohte, James nicht der Polizei zu übergeben, sondern ihn zu erpressen und lebenslang umsonst arbeiten zu lassen, unter Androhung der totalen sozialen Vernichtung. James erschlug ihn im Affekt mit dem Globus.\n\nDER BEWEIS & LOGIKFEHLER:\nDer Butler versuchte, den Mord dem Gärtner Albert in die Schuhe zu schieben, indem er einen Einbruch vortäuschte. James nahm Alberts Stiefel, zog sie an und lief durch die Terrassentür hinaus, um Spuren zu legen.\n\nDer Fehler lag in der Physik (Fakt 2): Die Lehmspuren führten nur HINAUS. Wenn ein Täter (wie der Gärtner) von draußen gekommen wäre, hätte er zwingend Matsch in den Raum hineintragen müssen. Da der Teppich am Eingang sauber war, musste der Täter bereits im Haus gewesen sein (saubere Schuhe) und die schmutzige Spur erst auf dem Weg nach draußen gelegt haben. Nur jemand, der bereits drinnen war, konnte dieses Muster erzeugen."
+  },
+  "logic_grid": {
+    "victim": "Lord Reginald Ashford",
+    "murderer": "James Whitmore (Butler)",
+    "hard_facts": [
+      "Standuhr stoppte durch Aufprall exakt um 23:14 Uhr.",
+      "Lehmspuren führen zur Terrassentür hinaus, aber keine führen hinein (Boden innen sauber).",
+      "Kaminfeuer ist seit Stunden aus, Asche ist kalt."
+    ],
+    "fatal_contradiction": "Die 'Einbahnstraßen-Spur': Man kann keine schmutzigen Fußabdrücke hinterlassen, die aus einem Raum hinausführen, ohne vorher welche hineingemacht zu haben – es sei denn, man startet bereits sauber im Inneren. Dies schließt den Gärtner (Außen) aus und belastet den Butler (Innen)."
+  }
+}

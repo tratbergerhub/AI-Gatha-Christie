@@ -2,6 +2,9 @@ import json
 from llm_connector import query_llm
 from validation import validate_response
 
+from soft_memory import SoftMemory
+
+
 class Character:
     def __init__(self, data):
         # 1. Basis-Metadaten
@@ -125,10 +128,7 @@ class Character:
 
         base_prompt = "\n".join(base_prompt_parts)
 
-        # DEBUG: Damit du siehst, was das LLM bekommt
-        # print("--- DEBUG PROMPT ---\n" + base_prompt + "\n--------------------")
-
-        # 4. LLM Loop
+        # -------- Response Generation & Validation --------
         llm_response = ""
         
         for attempt in range(MAX_RETRIES):
@@ -142,6 +142,35 @@ class Character:
                 # Hier könnten wir deinen Validator wieder einbauen
                 
                 break # Wenn wir hier sind, haben wir eine Antwort
+                if not llm_response or not llm_response.strip():
+                    continue
+
+                validation = validate_response(
+                    llm_response,
+                    self,
+                    player_input,
+                    story_state
+                )
+
+                if validation.get("valid", True):
+                    break
+
+                # Korrektur-Prompt
+                correction_prompt = (
+                    "Die folgende Antwort verletzt Charakterregeln:\n"
+                    f"{', '.join(validation.get('problems', []))}\n\n"
+                    f"UNGÜLTIGE ANTWORT:\n{llm_response}\n\n"
+                    "Regeln:\n"
+                    "- Keine Geständnisse\n"
+                    "- Keine neuen Orte oder Personen\n"
+                    "- Keine Geheimnisse verraten\n"
+                    "- Bleibe konsistent zu früheren Aussagen\n\n"
+                    f"Spielerfrage: {player_input}\n"
+                    "Formuliere eine NEUE Antwort in 2–4 Sätzen:\n"
+                    "Antwort:"
+                )
+
+                llm_response = query_llm(correction_prompt, max_tokens=200)
 
             except Exception as e:
                 print(f"Error: {e}")

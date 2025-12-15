@@ -1,6 +1,12 @@
 // Game State
 let currentCharacter = null;
 let isProcessing = false;
+let gameSettings = {
+    textSpeed: 'normal',
+    fontSize: 'normal',
+    autoScroll: true,
+    showHints: true
+};
 
 // Character Information
 const characterInfo = {
@@ -18,15 +24,74 @@ const characterInfo = {
     }
 };
 
-// Start Investigation
+// ========================================
+// SCREEN NAVIGATION
+// ========================================
+
+function showScreen(screenId) {
+    // Hide all screens
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    // Show selected screen
+    const targetScreen = document.getElementById(screenId);
+    if (targetScreen) {
+        targetScreen.classList.add('active');
+    }
+}
+
+function showStoryIntro() {
+    playSound.menuOpen();
+    showScreen('story-intro-screen');
+}
+
+function showInstructions() {
+    playSound.menuOpen();
+    showScreen('instructions-screen');
+}
+
+function showSettings() {
+    playSound.menuOpen();
+    showScreen('settings-screen');
+    loadSettings();
+}
+
+function showCredits() {
+    playSound.menuOpen();
+    showScreen('credits-screen');
+}
+
+function returnToMainMenu() {
+    playSound.buttonClick();
+    showScreen('main-menu-screen');
+}
+
+function confirmReturnToMenu() {
+    const hasClues = document.querySelectorAll('.clue-item').length > 0;
+
+    if (hasClues) {
+        const confirmed = confirm(
+            'Möchten Sie wirklich zum Hauptmenü zurückkehren?\n\n' +
+            'Ihr Fortschritt wird nicht gespeichert.\n' +
+            'Sie können jederzeit ein neues Spiel starten.'
+        );
+
+        if (!confirmed) return;
+    }
+
+    returnToMainMenu();
+}
+
 function startInvestigation() {
-    document.getElementById('intro-screen').classList.remove('active');
-    document.getElementById('game-screen').classList.add('active');
+    playSound.buttonClick();
+    showScreen('game-screen');
     loadGameState();
 }
 
 // Select Character
 function selectCharacter(characterId, event) {
+    playSound.characterSelect();
     currentCharacter = characterId;
 
     // Update UI
@@ -41,6 +106,9 @@ function selectCharacter(characterId, event) {
     const charInfo = characterInfo[characterId];
     document.getElementById('chat-title').textContent =
         `Verhör: ${charInfo.fullName}`;
+
+    // Play door opening sound for character entrance
+    playSound.doorOpen();
 
     // Clear chat and show welcome
     const chatContainer = document.getElementById('chat-container');
@@ -109,6 +177,7 @@ async function sendMessage() {
 
     if (!message) return;
 
+    playSound.sendMessage();
     isProcessing = true;
 
     // Add player message to chat
@@ -227,11 +296,15 @@ function removeTypingIndicator() {
 // Update clues
 function updateClues(clues) {
     const cluesList = document.getElementById('clues-list');
+    const previousClueCount = cluesList.querySelectorAll('.clue-item').length;
 
     if (!clues || clues.length === 0) {
         cluesList.innerHTML = '<p class="no-clues">Noch keine Beweise gefunden...</p>';
         return;
     }
+
+    // Check if new clue was added
+    const hasNewClue = clues.length > previousClueCount;
 
     cluesList.innerHTML = '';
     clues.forEach(clue => {
@@ -240,6 +313,11 @@ function updateClues(clues) {
         clueDiv.textContent = clue;
         cluesList.appendChild(clueDiv);
     });
+
+    // Play sound if new clue discovered
+    if (hasNewClue) {
+        playSound.clueFound();
+    }
 }
 
 // Load game state
@@ -260,7 +338,164 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+// ========================================
+// SETTINGS MANAGEMENT
+// ========================================
+
+function loadSettings() {
+    // Load from localStorage
+    const saved = localStorage.getItem('gameSettings');
+    if (saved) {
+        gameSettings = JSON.parse(saved);
+    }
+
+    // Apply to UI
+    document.getElementById('text-speed').value = gameSettings.textSpeed;
+    document.getElementById('font-size').value = gameSettings.fontSize;
+    document.getElementById('auto-scroll').checked = gameSettings.autoScroll;
+    document.getElementById('show-hints').checked = gameSettings.showHints;
+
+    // Apply font size
+    applyFontSize();
+
+    // Load sound settings
+    loadSoundSettings();
+}
+
+function saveSettings() {
+    // Get values from UI
+    gameSettings.textSpeed = document.getElementById('text-speed').value;
+    gameSettings.fontSize = document.getElementById('font-size').value;
+    gameSettings.autoScroll = document.getElementById('auto-scroll').checked;
+    gameSettings.showHints = document.getElementById('show-hints').checked;
+
+    // Save to localStorage
+    localStorage.setItem('gameSettings', JSON.stringify(gameSettings));
+
+    // Apply font size immediately
+    applyFontSize();
+
+    console.log('Settings saved:', gameSettings);
+}
+
+// Sound Settings Functions
+function saveSoundSettings() {
+    if (!window.SoundManager) return;
+
+    // Get slider values
+    const sfxSlider = document.getElementById('volume-sfx');
+    const musicSlider = document.getElementById('volume-music');
+
+    if (sfxSlider) {
+        const sfxValue = parseInt(sfxSlider.value);
+        const sfxVolume = SoundManager.percentToVolume(sfxValue);
+        SoundManager.setVolume('sfx', sfxVolume);
+
+        // Update display
+        const sfxValueDisplay = document.getElementById('volume-sfx-value');
+        if (sfxValueDisplay) {
+            sfxValueDisplay.textContent = sfxValue + '%';
+        }
+    }
+
+    if (musicSlider) {
+        const musicValue = parseInt(musicSlider.value);
+        const musicVolume = SoundManager.percentToVolume(musicValue);
+        SoundManager.setVolume('music', musicVolume);
+
+        // Update display
+        const musicValueDisplay = document.getElementById('volume-music-value');
+        if (musicValueDisplay) {
+            musicValueDisplay.textContent = musicValue + '%';
+        }
+    }
+}
+
+function loadSoundSettings() {
+    if (!window.SoundManager) return;
+
+    // Get current volumes from SoundManager
+    const sfxPercent = SoundManager.volumeToPercent(SoundManager.volume.sfx);
+    const musicPercent = SoundManager.volumeToPercent(SoundManager.volume.music);
+
+    // Update sliders
+    const sfxSlider = document.getElementById('volume-sfx');
+    const musicSlider = document.getElementById('volume-music');
+
+    if (sfxSlider) {
+        sfxSlider.value = sfxPercent;
+        const sfxValueDisplay = document.getElementById('volume-sfx-value');
+        if (sfxValueDisplay) {
+            sfxValueDisplay.textContent = sfxPercent + '%';
+        }
+    }
+
+    if (musicSlider) {
+        musicSlider.value = musicPercent;
+        const musicValueDisplay = document.getElementById('volume-music-value');
+        if (musicValueDisplay) {
+            musicValueDisplay.textContent = musicPercent + '%';
+        }
+    }
+}
+
+function applyFontSize() {
+    const root = document.documentElement;
+    switch (gameSettings.fontSize) {
+        case 'small':
+            root.style.fontSize = '14px';
+            break;
+        case 'large':
+            root.style.fontSize = '18px';
+            break;
+        case 'xlarge':
+            root.style.fontSize = '20px';
+            break;
+        default:
+            root.style.fontSize = '16px';
+    }
+}
+
+async function resetGame() {
+    const confirmed = confirm(
+        'Sind Sie sicher, dass Sie den Spielstand zurücksetzen möchten?\n\n' +
+        'Dies löscht alle gesammelten Beweise und setzt das Spiel zurück.'
+    );
+
+    if (!confirmed) return;
+
+    try {
+        // Call reset API
+        const response = await fetch('/api/reset', {
+            method: 'POST'
+        });
+
+        if (response.ok) {
+            // Clear local data
+            updateClues([]);
+
+            // Show success message
+            alert('Spielstand wurde zurückgesetzt!');
+
+            // Return to main menu
+            returnToMainMenu();
+        } else {
+            throw new Error('Reset fehlgeschlagen');
+        }
+    } catch (error) {
+        console.error('Error resetting game:', error);
+        alert('Fehler beim Zurücksetzen: ' + error.message);
+    }
+}
+
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', () => {
     console.log('AI-Gatha Christie - Game Loaded');
+
+    // Load settings
+    const saved = localStorage.getItem('gameSettings');
+    if (saved) {
+        gameSettings = JSON.parse(saved);
+        applyFontSize();
+    }
 });

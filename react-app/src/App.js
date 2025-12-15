@@ -1,16 +1,32 @@
 import React, { useState, useEffect } from "react";
+import MainMenu from "./components/MainMenu";
 import IntroScreen from "./components/IntroScreen";
 import GameScreen from "./components/GameScreen";
+import InstructionsScreen from "./components/InstructionsScreen";
+import SettingsScreen from "./components/SettingsScreen";
+import CreditsScreen from "./components/CreditsScreen";
+import { CHARACTERS } from "./components/GameScreen";
 import { api } from "./services/api";
 import "./App.css";
 
 function App() {
-  // State
-  const [showIntro, setShowIntro] = useState(true);
+  // Screen state
+  const [currentScreen, setCurrentScreen] = useState("main-menu");
+
+  // Game state
   const [currentCharId, setCurrentCharId] = useState(null); // ID statt ganzes Objekt
   const [messages, setMessages] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
 
+  // Settings state
+  const [settings, setSettings] = useState({
+    textSpeed: "normal",
+    fontSize: "normal",
+    autoScroll: true,
+    showHints: true,
+  });
+
+  // Load game state and settings on mount
   // NEUE STATES für dynamische Daten
   const [storyData, setStoryData] = useState({
     title: "",
@@ -26,7 +42,18 @@ function App() {
   // 1. Lade alles beim Start (Story + Charaktere)
   useEffect(() => {
     loadGameData();
+    loadSettings();
   }, []);
+
+  // Apply font size when settings change
+  useEffect(() => {
+    applyFontSize();
+  }, [settings.fontSize]);
+
+  // Apply font size when settings change
+  useEffect(() => {
+    applyFontSize();
+  }, [settings.fontSize]);
 
   const loadGameData = async () => {
     try {
@@ -44,8 +71,108 @@ function App() {
     }
   };
 
+  const loadSettings = () => {
+    try {
+      const saved = localStorage.getItem("gameSettings");
+      if (saved) {
+        setSettings(JSON.parse(saved));
+      }
+    } catch (error) {
+      console.error("Fehler beim Laden der Einstellungen:", error);
+    }
+  };
+
+  const saveSettings = (newSettings) => {
+    try {
+      localStorage.setItem("gameSettings", JSON.stringify(newSettings));
+      setSettings(newSettings);
+    } catch (error) {
+      console.error("Fehler beim Speichern der Einstellungen:", error);
+    }
+  };
+
+  const applyFontSize = () => {
+    const root = document.documentElement;
+    switch (settings.fontSize) {
+      case "small":
+        root.style.fontSize = "14px";
+        break;
+      case "large":
+        root.style.fontSize = "18px";
+        break;
+      case "xlarge":
+        root.style.fontSize = "20px";
+        break;
+      default:
+        root.style.fontSize = "16px";
+    }
+  };
+
+  const handleNewGame = () => {
+    setCurrentScreen("story-intro");
+  };
+
+  const loadSettings = () => {
+    try {
+      const saved = localStorage.getItem("gameSettings");
+      if (saved) {
+        setSettings(JSON.parse(saved));
+      }
+    } catch (error) {
+      console.error("Fehler beim Laden der Einstellungen:", error);
+    }
+  };
+
+  const saveSettings = (newSettings) => {
+    try {
+      localStorage.setItem("gameSettings", JSON.stringify(newSettings));
+      setSettings(newSettings);
+    } catch (error) {
+      console.error("Fehler beim Speichern der Einstellungen:", error);
+    }
+  };
+
+  const applyFontSize = () => {
+    const root = document.documentElement;
+    switch (settings.fontSize) {
+      case "small":
+        root.style.fontSize = "14px";
+        break;
+      case "large":
+        root.style.fontSize = "18px";
+        break;
+      case "xlarge":
+        root.style.fontSize = "20px";
+        break;
+      default:
+        root.style.fontSize = "16px";
+    }
+  };
+
+  const handleNewGame = () => {
+    setCurrentScreen("story-intro");
+  };
+
   const handleStartInvestigation = () => {
-    setShowIntro(false);
+    setCurrentScreen("game");
+  };
+
+  const handleReturnToMenu = () => {
+    const hasClues = clues && clues.length > 0;
+
+    if (hasClues) {
+      const confirmed = window.confirm(
+        "Möchten Sie wirklich zum Hauptmenü zurückkehren?\n\n" +
+          "Ihr Fortschritt wird nicht gespeichert.\n" +
+          "Sie können jederzeit ein neues Spiel starten."
+      );
+
+      if (!confirmed) return;
+    }
+
+    setCurrentScreen("main-menu");
+    setCurrentCharacter(null);
+    setMessages([]);
   };
 
   const handleSelectCharacter = (charId) => {
@@ -98,6 +225,17 @@ function App() {
           text: response.response,
         },
       ]);
+
+      // Update clues
+      if (response.clues) {
+        const hasNewClue = response.clues.length > clues.length;
+        setClues(response.clues);
+
+        // Play sound if new clue discovered
+        if (hasNewClue && window.playSound) {
+          window.playSound.clueFound();
+        }
+      }
     } catch (error) {
       console.error("Fehler beim Senden:", error);
       setMessages((prev) => [
@@ -168,42 +306,59 @@ function App() {
     }
   };
 
-  return (
-    <div className="App">
-      {showIntro ? (
-        <IntroScreen
-          title={storyData.title}
-          introText={storyData.intro}
-          setting={storyData.setting} // <--- Das hier ist wichtig für das Datum oben!
-          onStart={handleStartInvestigation}
-        />
-      ) : (
-        <GameScreen
-          // Alte Props
-          characters={availableCharacters}
-          currentCharacterId={currentCharId}
-          onSelectCharacter={handleSelectCharacter}
-          onReturnToSelection={handleReturnToSelection}
-          messages={messages}
-          onSendMessage={handleSendMessage}
-          isProcessing={isProcessing}
-          onSolveCase={handleSolveCase}
-          onNewGame={handleGenerateNew}
-          gameResult={gameResult}
-        />
-      )}
-      {isGenerating && (
-        <div className="loading-overlay">
-          <div className="spinner"></div>
-          <h2>Ein neuer Fall wird konstruiert...</h2>
-          <p>
-            Die KI schreibt das Drehbuch, instruiert die Schauspieler und legt
-            Beweise.
-          </p>
-        </div>
-      )}
-    </div>
-  );
+  // Render current screen
+  const renderScreen = () => {
+    switch (currentScreen) {
+      case "main-menu":
+        return (
+          <MainMenu
+            onNewGame={handleNewGame}
+            onInstructions={() => setCurrentScreen("instructions")}
+            onSettings={() => setCurrentScreen("settings")}
+            onCredits={() => setCurrentScreen("credits")}
+          />
+        );
+
+      case "story-intro":
+        return <IntroScreen onStart={handleStartInvestigation} />;
+
+      case "game":
+        return (
+          <GameScreen
+            currentCharacter={currentCharacter}
+            onSelectCharacter={handleSelectCharacter}
+            onReturnToSelection={handleReturnToSelection}
+            onReturnToMenu={handleReturnToMenu}
+            messages={messages}
+            onSendMessage={handleSendMessage}
+            clues={clues}
+            isProcessing={isProcessing}
+          />
+        );
+
+      case "instructions":
+        return (
+          <InstructionsScreen onBack={() => setCurrentScreen("main-menu")} />
+        );
+
+      case "settings":
+        return (
+          <SettingsScreen
+            onBack={() => setCurrentScreen("main-menu")}
+            settings={settings}
+            onSettingsChange={saveSettings}
+          />
+        );
+
+      case "credits":
+        return <CreditsScreen onBack={() => setCurrentScreen("main-menu")} />;
+
+      default:
+        return <MainMenu onNewGame={handleNewGame} />;
+    }
+  };
+
+  return <div className="App">{renderScreen()}</div>;
 }
 
 export default App;

@@ -23,6 +23,7 @@ function Chat({
     if (e) e.preventDefault();
 
     if (inputValue.trim() && !isProcessing) {
+      if (window.playSound) window.playSound.sendMessage();
       onSendMessage(inputValue.trim());
       setInputValue("");
     }

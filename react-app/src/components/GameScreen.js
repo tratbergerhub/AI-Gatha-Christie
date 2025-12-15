@@ -8,6 +8,7 @@ function GameScreen({
   currentCharacterId,
   onSelectCharacter,
   onReturnToSelection,
+  onReturnToMenu,
   messages,
   onSendMessage,
   isProcessing,
@@ -20,6 +21,25 @@ function GameScreen({
 
   // Kleines State für das "Anklage"-Menü
   const [showAccuseMenu, setShowAccuseMenu] = useState(false);
+
+  const handleSelectCharacter = (character) => {
+    if (window.playSound) window.playSound.characterSelect();
+    if (window.playSound) {
+      // Play door open sound after a short delay for character entrance
+      setTimeout(() => window.playSound.doorOpen(), 300);
+    }
+    onSelectCharacter(character);
+  };
+
+  const handleReturnToSelection = () => {
+    if (window.playSound) window.playSound.buttonClick();
+    onReturnToSelection();
+  };
+
+  const handleReturnToMenu = () => {
+    if (window.playSound) window.playSound.buttonClick();
+    onReturnToMenu();
+  };
 
   return (
     <div className="screen active">
@@ -38,7 +58,7 @@ function GameScreen({
                   initial: character.name.charAt(0),
                 }}
                 isActive={currentCharacterId === character.id}
-                onSelect={() => onSelectCharacter(character.id)}
+                onSelect={() => handleSelectCharacter(character.id)}
               />
             ))}
           </div>
@@ -118,20 +138,31 @@ function GameScreen({
                 ? `Verhör: ${selectedChar.name}`
                 : "Wählen Sie eine Person"}
             </h2>
-            {selectedChar && (
-              <button className="btn-small" onClick={onReturnToSelection}>
-                Zurück
+            <div className="header-buttons">
+              {selectedChar && (
+                <button className="btn-small" onClick={handleReturnToSelection}>
+                  Zurück
+                </button>
+              )}
+              <button
+                className="btn-small btn-menu"
+                onClick={handleReturnToMenu}
+              >
+                📋 Hauptmenü
               </button>
-            )}
+            </div>
           </div>
 
           {!selectedChar ? (
             <div className="chat-container">
               <div className="welcome-message">
-                <p>Befragen Sie die Verdächtigen.</p>
                 <p>
-                  Wenn Sie genug Beweise haben, klicken Sie links auf "FALL
-                  LÖSEN".
+                  Wähle einen Verdächtigen oder Zeugen aus dem linken Bereich,
+                  um mit dem Verhör zu beginnen.
+                </p>
+                <p className="hint">
+                  Achte genau auf die Antworten - sie könnten wichtige Beweise
+                  enthüllen.
                 </p>
               </div>
             </div>

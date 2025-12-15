@@ -7,8 +7,41 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <!-- Intro Screen -->
-    <div id="intro-screen" class="screen active">
+    <!-- Main Menu Screen -->
+    <div id="main-menu-screen" class="screen active">
+        <div class="main-menu">
+            <div class="menu-header">
+                <h1 class="game-title">DAS ASHFORD MANOR</h1>
+                <h2 class="game-subtitle">MYSTERIUM</h2>
+                <p class="game-tagline">Ein interaktives Krimispiel - England 1932</p>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="menu-btn menu-btn-primary" onclick="showStoryIntro()">
+                    <span class="btn-icon">🔍</span>
+                    <span class="btn-text">Neues Spiel Starten</span>
+                </button>
+
+                <button class="menu-btn" onclick="showInstructions()">
+                    <span class="btn-icon">📖</span>
+                    <span class="btn-text">Spielanleitung</span>
+                </button>
+
+                <button class="menu-btn" onclick="showSettings()">
+                    <span class="btn-icon">⚙️</span>
+                    <span class="btn-text">Einstellungen</span>
+                </button>
+
+                <button class="menu-btn" onclick="showCredits()">
+                    <span class="btn-icon">ℹ️</span>
+                    <span class="btn-text">Über das Spiel</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Intro Screen -->
+    <div id="story-intro-screen" class="screen">
         <div class="newspaper">
             <div class="newspaper-header">
                 <h1 class="newspaper-title">DIE SUSSEX CHRONIK</h1>
@@ -33,6 +66,156 @@
                 </p>
             </div>
             <button class="btn-vintage" onclick="startInvestigation()">Ermittlung Beginnen</button>
+        </div>
+    </div>
+
+    <!-- Instructions Screen -->
+    <div id="instructions-screen" class="screen">
+        <div class="instructions-panel">
+            <h2 class="panel-header">📖 Spielanleitung</h2>
+
+            <div class="instructions-content">
+                <div class="instruction-section">
+                    <h3>🎯 Spielziel</h3>
+                    <p>Befragen Sie die drei Verdächtigen und sammeln Sie Beweise, um das Mysterium um den Tod von Lord Ashford zu lösen.</p>
+                </div>
+
+                <div class="instruction-section">
+                    <h3>🎮 Steuerung</h3>
+                    <ul>
+                        <li>Wählen Sie einen Charakter aus der linken Spalte</li>
+                        <li>Geben Sie Ihre Fragen in das Textfeld ein</li>
+                        <li>Achten Sie auf Hinweise in den Antworten</li>
+                        <li>Gefundene Beweise erscheinen im Beweisbrett</li>
+                    </ul>
+                </div>
+
+                <div class="instruction-section">
+                    <h3>👥 Die Charaktere</h3>
+                    <ul>
+                        <li><strong>James Whitmore</strong> - Der loyale Butler, seit 20 Jahren im Dienst</li>
+                        <li><strong>Margaret Greenfield</strong> - Die bodenständige Gärtnerin</li>
+                        <li><strong>Lady Eleanor Ashford</strong> - Die elegante Witwe</li>
+                    </ul>
+                </div>
+
+                <div class="instruction-section">
+                    <h3>💡 Tipps</h3>
+                    <ul>
+                        <li>Stellen Sie spezifische Fragen zur Tatnacht</li>
+                        <li>Achten Sie auf Widersprüche zwischen den Aussagen</li>
+                        <li>Fragen Sie nach Orten, Beziehungen und Beobachtungen</li>
+                        <li>Seien Sie hartnäckig bei ausweichenden Antworten</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="btn-vintage" onclick="returnToMainMenu()">Zurück zum Hauptmenü</button>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen">
+        <div class="settings-panel">
+            <h2 class="panel-header">⚙️ Einstellungen</h2>
+
+            <div class="settings-content">
+                <div class="setting-item">
+                    <label for="text-speed">Textgeschwindigkeit</label>
+                    <select id="text-speed" onchange="saveSettings()">
+                        <option value="instant">Sofort</option>
+                        <option value="fast">Schnell</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="slow">Langsam</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="font-size">Schriftgröße</label>
+                    <select id="font-size" onchange="saveSettings()">
+                        <option value="small">Klein</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="large">Groß</option>
+                        <option value="xlarge">Sehr Groß</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="auto-scroll" checked onchange="saveSettings()">
+                        Auto-Scroll bei neuen Nachrichten
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="show-hints" checked onchange="saveSettings()">
+                        Hinweise anzeigen
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label for="volume-sfx">🔊 Soundeffekte (Lautstärke)</label>
+                    <input type="range" id="volume-sfx" min="0" max="100" value="50" onchange="saveSoundSettings()">
+                    <span id="volume-sfx-value">50%</span>
+                </div>
+
+                <div class="setting-item">
+                    <label for="volume-music">🎵 Hintergrundmusik (Lautstärke)</label>
+                    <input type="range" id="volume-music" min="0" max="100" value="30" onchange="saveSoundSettings()">
+                    <span id="volume-music-value">30%</span>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="sound-mute" onchange="toggleSoundMute()">
+                        🔇 Alle Sounds stumm schalten
+                    </label>
+                </div>
+
+                <div class="setting-item danger-zone">
+                    <button class="btn-danger" onclick="resetGame()">
+                        🗑️ Spielstand Zurücksetzen
+                    </button>
+                    <p class="warning-text">Achtung: Dies löscht alle gesammelten Beweise!</p>
+                </div>
+            </div>
+
+            <button class="btn-vintage" onclick="returnToMainMenu()">Zurück zum Hauptmenü</button>
+        </div>
+    </div>
+
+    <!-- Credits Screen -->
+    <div id="credits-screen" class="screen">
+        <div class="credits-panel">
+            <h2 class="panel-header">ℹ️ Über das Spiel</h2>
+
+            <div class="credits-content">
+                <div class="credit-section">
+                    <h3>🎭 Das Ashford Manor Mysterium</h3>
+                    <p>Ein interaktives KI-gestütztes Krimispiel im Stil von Agatha Christie</p>
+                </div>
+
+                <div class="credit-section">
+                    <h3>🎨 Konzept & Design</h3>
+                    <p>Vintage 1930er Detective Noir Aesthetic</p>
+                    <p>Inspiriert von klassischen Kriminalromanen</p>
+                </div>
+
+                <div class="credit-section">
+                    <h3>🤖 Technologie</h3>
+                    <p>KI-gesteuerte Charaktere mit individuellen Persönlichkeiten</p>
+                    <p>Dynamische Konversationen basierend auf LLM-Technologie</p>
+                </div>
+
+                <div class="credit-section">
+                    <h3>📚 Projekt</h3>
+                    <p>Data Science Projekt - FH St. Pölten</p>
+                    <p>Version 1.0 - 2024</p>
+                </div>
+            </div>
+
+            <button class="btn-vintage" onclick="returnToMainMenu()">Zurück zum Hauptmenü</button>
         </div>
     </div>
 
@@ -81,7 +264,10 @@
             <div class="right-panel">
                 <div class="chat-header">
                     <h2 id="chat-title">Wählen Sie eine Person für das Verhör</h2>
-                    <button class="btn-small" onclick="returnToSelection()">Zurück zur Auswahl</button>
+                    <div class="header-buttons">
+                        <button class="btn-small" onclick="returnToSelection()">Zurück zur Auswahl</button>
+                        <button class="btn-small btn-menu" onclick="confirmReturnToMenu()">📋 Hauptmenü</button>
+                    </div>
                 </div>
 
                 <div id="chat-container" class="chat-container">
@@ -105,6 +291,7 @@
         </div>
     </div>
 
+    <script src="{{ url_for('static', filename='js/sound-manager.js') }}"></script>
     <script src="{{ url_for('static', filename='js/game.js') }}"></script>
 </body>
 </html>

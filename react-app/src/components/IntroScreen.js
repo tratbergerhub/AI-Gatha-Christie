@@ -2,6 +2,11 @@ import React from "react";
 
 // Wir empfangen jetzt title, introText und setting als Props
 function IntroScreen({ onStart, title, introText, setting }) {
+  const handleStart = () => {
+    if (window.playSound) window.playSound.buttonClick();
+    onStart();
+  };
+
   return (
     <div className="screen active">
       <div className="newspaper">
@@ -34,7 +39,7 @@ function IntroScreen({ onStart, title, introText, setting }) {
 
         <button
           className="btn-vintage"
-          onClick={onStart}
+          onClick={handleStart}
           // Button deaktivieren, solange keine Daten da sind
           disabled={!title}
           style={{

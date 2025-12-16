@@ -119,17 +119,12 @@ def solve_case():
         return jsonify({"correct": False, "message": "Verdächtiger nicht gefunden."})
 
     # Wir prüfen gegen die im StoryState gespeicherte Lösung
-    # (Achte darauf, dass du register_characters in storyState.py wie vorhin besprochen gefixt hast!)
     real_killer_name = current_story_state.solution_killer.lower()
     suspect_name = suspect.name.lower()
     
-    # Simpler Namensvergleich (oder ID Vergleich, wenn du is_murderer gespeichert hast)
+    # Simpler Namensvergleich
     # Da wir in storyState den Namen speichern:
     is_correct = suspect_name in real_killer_name or real_killer_name in suspect_name
-    
-    # Alternativ: Wenn dein Character-Objekt ein .is_murderer Attribut hat (durch den Prompt):
-    # is_correct = getattr(suspect, "is_murderer", False)
-
     return jsonify({
         "correct": is_correct,
         "killer_name": current_story_state.solution_killer,

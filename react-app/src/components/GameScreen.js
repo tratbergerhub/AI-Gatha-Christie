@@ -62,10 +62,6 @@ function GameScreen({
               />
             ))}
           </div>
-
-          {/* HIER WAR FRÜHER DAS EVIDENCE BOARD */}
-
-          {/* NEU: ACTION BEREICH (Ganz unten links) */}
           <div
             className="action-area"
             style={{
@@ -130,7 +126,7 @@ function GameScreen({
           </div>
         </div>
 
-        {/* --- RECHTES PANEL (Bleibt gleich) --- */}
+        {/* --- RECHTES PANEL  --- */}
         <div className="right-panel">
           <div className="chat-header">
             <h2 id="chat-title">

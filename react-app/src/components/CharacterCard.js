@@ -9,11 +9,6 @@ function CharacterCard({ character, isActive, onSelect }) {
       className={`character-card ${isActive ? "active" : ""}`}
       onClick={onSelect}
     >
-      {/* Hier behalten wir die Logik bei: `${character.id}-portrait`.
-         Bei neuen Stories entsteht z.B. die Klasse "char_1-portrait".
-         Da es dafür kein Bild im CSS gibt, sieht man automatisch 
-         den "portrait-placeholder" (den Buchstaben) darunter.
-      */}
       <div className={`character-portrait ${character.id}-portrait`}>
         <div className="portrait-placeholder">
           {/* Fallback: Wenn initial fehlt, nehmen wir den ersten Buchstaben vom Namen */}

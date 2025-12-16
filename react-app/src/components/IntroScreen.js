@@ -11,7 +11,6 @@ function IntroScreen({ onStart, title, introText, setting }) {
     <div className="screen active">
       <div className="newspaper">
         <div className="newspaper-header">
-          {/* Da wir nicht mehr immer in Sussex sind, machen wir den Titel generisch */}
           <h1 className="newspaper-title">DIE CHRONIK</h1>
 
           {/* Hier kommt das Setting hin (z.B. "Mars Station - 2050" oder "London - 1890") */}
@@ -30,7 +29,6 @@ function IntroScreen({ onStart, title, introText, setting }) {
               "Verbindung zum Archiv wird hergestellt... Bitte warten Sie einen Moment."}
           </p>
 
-          {/* Der Footer bleibt gleich, weil er generisch genug ist */}
           <p className="article-footer">
             Ihre scharfsinnigen Ermittlungsfähigkeiten sind gefragt, um die
             Wahrheit hinter dieser höchst mysteriösen Angelegenheit aufzudecken.

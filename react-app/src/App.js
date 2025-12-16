@@ -234,17 +234,6 @@ function App() {
       </div>
     );
   }
-  if (isGenerating) {
-    return (
-      <div className="App">
-        <div className="loading">
-          Generiere neuen Fall...
-          <br />
-          Bitte warten...
-        </div>
-      </div>
-    );
-  }
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -261,7 +250,6 @@ function App() {
       case "story-intro":
         return (
           <IntroScreen
-            // WICHTIG: Hier übergeben wir jetzt die dynamischen Daten
             title={storyData.title}
             introText={storyData.intro}
             setting={storyData.setting}
@@ -272,10 +260,9 @@ function App() {
       case "game":
         return (
           <GameScreen
-            // WICHTIG: Dynamische Liste statt Hardcoded
             characters={availableCharacters}
             // State Props
-            currentCharacterId={currentCharId} // Name korrigiert
+            currentCharacterId={currentCharId}
             messages={messages}
             clues={clues}
             isProcessing={isProcessing}
@@ -285,7 +272,6 @@ function App() {
             onReturnToSelection={handleReturnToSelection}
             onReturnToMenu={handleReturnToMenu}
             onSendMessage={handleSendMessage}
-            // Neue Action Props
             onSolveCase={handleSolveCase}
             onNewGame={handleGenerateNew}
           />
@@ -313,7 +299,26 @@ function App() {
     }
   };
 
-  return <div className="App">{renderScreen()}</div>;
+  return (
+    <div className="App">
+      {/* Das normale Spiel wird immer gerendert */}
+      {renderScreen()}
+
+      {/* Das Overlay wird nur angezeigt, wenn generiert wird */}
+      {isGenerating && (
+        <div className="loading-overlay">
+          <div className="spinner"></div>
+          <div className="loading-content">
+            <h2>Ein neuer Fall wird konstruiert...</h2>
+            <p>
+              Die KI schreibt das Drehbuch, instruiert die Schauspieler und legt
+              Beweise.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default App;

@@ -14,10 +14,6 @@ function ChatMessage({ message }) {
     <div className={`message ${msgClass}`}>
       <div className="message-content">
         <div className="message-label">
-          {/* Hier ist die Magie: 
-            Wenn es der Spieler ist -> "Detektiv (Sie)"
-            Wenn nicht -> Wir nehmen den dynamischen Namen, den Python geschickt hat (message.characterName)
-          */}
           {isPlayer ? "Detektiv (Sie)" : message.characterName || "Unbekannt"}
         </div>
         <div className="message-text">{message.text}</div>

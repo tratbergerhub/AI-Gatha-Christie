@@ -7,7 +7,7 @@ def load_characters():
     characters = {}
 
     for i, filename in enumerate(os.listdir(CHARACTERS_DIR)):
-        if filename.endswith(".json"):  # ← look for JSON files!
+        if filename.endswith(".json"):  # nach JSON files suchen
             path = os.path.join(CHARACTERS_DIR, filename)
 
             with open(path, "r", encoding="utf8") as f:
@@ -25,7 +25,6 @@ def load_story_data():
     """
     Lädt die story.json aus dem prompts-Ordner.
     """
-    # Da dieses Skript schon im "prompts" Ordner liegt, ist der Pfad einfach:
     path = os.path.join(BASE_DIR, "story.json")
     
     try:

@@ -1,4 +1,4 @@
 1. frontend -> dynamisches design an story angepasst
 2. backend -> hinzufügen von hinweisen zu story (notizbuch)
 3. backend -> verbessern von prompts -> mehr konsistenz
-4. backend -> llm trainieren ? 
+4. backend -> llm trainieren ? -> nein

@@ -15,10 +15,9 @@ class Character:
         self.persona = data.get("persona", {})
         self.traits = self.persona.get("traits", [])
         self.speech_style = self.persona.get("speech_style", {})
-        # WICHTIG: Das neue Feld für die psychologische Tiefe
         self.inner_motive = self.persona.get("inner_motive", "Keine weiteren Details.")
 
-        # 3. Beziehungen (Detaillierte Texte)
+        # 3. Beziehungen
         self.relationships = data.get("relationships", {})
 
         # 4. Account & Timeline
@@ -50,7 +49,6 @@ class Character:
         if not self.relationships: return ""
         text = "\n[DEINE MEINUNG ÜBER DIE ANDEREN]\n"
         for target, description in self.relationships.items():
-            # Wir nutzen den Key (z.B. 'james_whitmore') als Überschrift
             name_display = target.replace("_", " ").title()
             text += f"- Über {name_display}: {description}\n"
         return text
@@ -99,8 +97,8 @@ class Character:
         HISTORY_WINDOW = 20
         player_input = player_input.strip()
 
-        # 1. Clue Detection
-        story_state.auto_add_clues(player_input)
+        # 1. Clue Detection -> zurzeit nicht in verwendung -> für später merken
+        # story_state.auto_add_clues(player_input)
 
         # 2. History & Greeting Logic
         recent_history = self.chat_history[-HISTORY_WINDOW:]
@@ -117,7 +115,7 @@ class Character:
         if self.negative_constraints:
             neg_constraints_text = "\n[VERBOTE / WAS DU VERSCHWEIGEN MUSST]\n" + "\n".join([f"- {c}" for c in self.negative_constraints])
 
-        # 3. Der UNVERÄNDERLICHE Basis-Teil des Prompts (Persona, Bio, Timeline)
+        # 3. Der Base-Prompt
         # Wir speichern das separat, damit wir es bei Retries wiederverwenden können.
         system_prompt_parts = [
             f"Du spielst die Rolle von: {self.name}, {self.role}, {self.age} Jahre alt.",
@@ -171,14 +169,14 @@ class Character:
                 validation = validate_response(llm_response, self, player_input, story_state)
 
                 if validation.get("valid", True):
-                    # Erfolg! Loop verlassen und antworten
+                    # Erfolg->Loop verlassen und antworten
                     self.chat_history.append((player_input, llm_response))
                     return llm_response
 
-                # --- FEHLERFALL (Wenn wir hier sind, war valid=False) ---
+                # --- FEHLERFALL ---
                 print(f"Versuch {attempt+1} fehlgeschlagen. Probleme: {validation.get('problems')}")
                 
-                # WICHTIG: Wir bauen den Prompt neu, BEHALTEN aber den Basis-Kontext!
+                # Wir bauen den Prompt neu, BEHALTEN aber den Basis-Kontext!
                 # Wir hängen die Kritik einfach hinten an den ursprünglichen Prompt an.
                 
                 error_instruction = (
@@ -192,7 +190,7 @@ class Character:
                 # Der neue Prompt ist: Alter Kontext + Fehlerhinweis
                 current_prompt = base_prompt + error_instruction
                 
-                # 'continue' sorgt dafür, dass der Loop von vorne beginnt
+                # loop neu starten
                 continue
 
             except Exception as e:

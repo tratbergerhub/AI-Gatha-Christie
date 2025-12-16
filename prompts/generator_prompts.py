@@ -23,7 +23,7 @@ Gib NUR folgendes JSON zurück:
 }
 """
 
-# SCHRITT 2: Dein "Roman"-Prompt (Generisch)
+# SCHRITT 2: Bibel erstellen
 PROMPT_BIBLE_GEN = """
 Deine Rolle:
 Du bist ein preisgekrönter Autor von psychologischen Thrillern. Du schreibst Literatur, keine Skripte.
@@ -119,7 +119,7 @@ FORMAT (JSON):
 }}
 """
 
-# SCHRITT 5: Charakter-Daten für deinen Code
+# SCHRITT 5: Charakter-Daten esrtellen
 PROMPT_EXTRACT_CHAR = """
 Erstelle das JSON für: {char_name} ({char_role}).
 
@@ -172,7 +172,7 @@ FORMAT (JSON):
 }}
 """
 
-# DER JSON-REPARATUR-PROMPT
+# JSON-REPARATUR-PROMPT
 PROMPT_FIX_JSON = """
 ACHTUNG: Das JSON, das du gerade erstellt hast, enthält Syntaxfehler und konnte nicht geladen werden.
 Fehlermeldung: {error_msg}

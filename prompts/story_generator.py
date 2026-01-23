@@ -36,7 +36,7 @@ class StoryGenerator:
         bp_prompt = PROMPT_CREATE_BLUEPRINT
         raw_bp = query_llm(bp_prompt, temp=0.9)
         
-        if not raw_bp: # TIMEOUT CHECK
+        if not raw_bp: 
             print("FEHLER: Timeout beim Blueprint. Abbruch.")
             return False
 
@@ -93,6 +93,7 @@ class StoryGenerator:
             victim_name=blueprint['victim']['name'],
             murderer_name=murderer_name, # <--- Wir nutzen das Wissen aus der Bibel
             year=blueprint['year'] # <--- WICHTIG: Jahr für Theme-System
+            murderer_name=murderer_name 
         )
         
         raw_story = query_llm(prompt_story, temp=0.1, max_tokens=15000)
@@ -116,7 +117,7 @@ class StoryGenerator:
                 char_role=s['role'],
                 char_id=s['id'],
                 year=blueprint['year'],
-                murderer_name=murderer_name, # <--- Wichtig für Konsistenz
+                murderer_name=murderer_name, 
                 other_id_1=others[0]['id'], other_name_1=others[0]['name'],
                 other_id_2=others[1]['id'], other_name_2=others[1]['name']
             )
@@ -137,15 +138,13 @@ class StoryGenerator:
         """Hilfsfunktion für harte Timeouts"""
         for i in range(retries + 1):
             res = query_llm(prompt, temp, max_tokens)
-            if res and len(res) > 50: # Check ob Antwort valide wirkt
+            if res and len(res) > 50:
                 return res
             print(f"   (Timeout/Fehler... Versuch {i+1} von {retries+1})")
             time.sleep(2)
         return None
 
     def _save_json_with_retry(self, filepath, raw_text, max_retries=1):
-        # ... (Dein existierender Code mit PROMPT_FIX_JSON) ...
-        # Kopiere die Funktion aus der vorherigen Antwort
         current_text = raw_text
         print(current_text)
         for attempt in range(max_retries + 1):

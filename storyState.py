@@ -9,7 +9,7 @@ class StoryState:
         self.clues_found = []
         self.cast = []
         self.initial_clues = []
-        self.memory = []  # globale Fakten
+        self.memory = [] 
         self.solution_killer = None
         self.solution_weapon = None
         self.deduction_engine = None
@@ -27,8 +27,7 @@ class StoryState:
             # 2. Cast-Liste für das LLM erstellen
             self.cast = [f"{char.name} ({char.role})" for char in char_list]
 
-            # 3. Mörder identifizieren (DAS IST DEIN CODE, ABER ANGEPASST)
-            # WICHTIG: Wir loopen hier über 'char_list', NICHT über 'characters.values()'
+            # 3. Mörder identifizieren
             for char in char_list:
                 if getattr(char, "is_murderer", False):
                     self.solution_killer = char.name.lower()

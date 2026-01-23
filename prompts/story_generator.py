@@ -91,7 +91,8 @@ class StoryGenerator:
             bible_text=bible_text,
             setting_desc=blueprint['setting_desc'],
             victim_name=blueprint['victim']['name'],
-            murderer_name=murderer_name # <--- Wir nutzen das Wissen aus der Bibel
+            murderer_name=murderer_name, # <--- Wir nutzen das Wissen aus der Bibel
+            year=blueprint['year'] # <--- WICHTIG: Jahr für Theme-System
         )
         
         raw_story = query_llm(prompt_story, temp=0.1, max_tokens=15000)

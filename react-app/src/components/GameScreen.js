@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import CharacterCard from "./CharacterCard";
 import Chat from "./Chat";
-// EvidenceBoard Import LÖSCHEN
+import SaveSlotModal from "./SaveSlotModal";
+import { getSaveSlots } from "../services/saveSystem";
 
 function GameScreen({
   characters = [],
@@ -16,11 +17,17 @@ function GameScreen({
   onSolveCase, // Funktion zum Lösen
   onNewGame, // Funktion für neues Spiel
   gameResult, // Ergebnis (null, 'win', 'lose')
+  onSaveGame, // Funktion zum Speichern
+  storyTitle, // Aktueller Story-Titel
 }) {
   const selectedChar = characters.find((c) => c.id === currentCharacterId);
 
   // Kleines State für das "Anklage"-Menü
   const [showAccuseMenu, setShowAccuseMenu] = useState(false);
+
+  // Save modal state
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [saveSlots, setSaveSlots] = useState([]);
 
   const handleSelectCharacter = (character) => {
     if (window.playSound) window.playSound.characterSelect();
@@ -39,6 +46,25 @@ function GameScreen({
   const handleReturnToMenu = () => {
     if (window.playSound) window.playSound.buttonClick();
     onReturnToMenu();
+  };
+
+  const handleOpenSaveModal = () => {
+    if (window.playSound) window.playSound.buttonClick();
+    setSaveSlots(getSaveSlots());
+    setShowSaveModal(true);
+  };
+
+  const handleSaveSlot = (slotId) => {
+    if (onSaveGame) {
+      onSaveGame(slotId);
+    }
+    setShowSaveModal(false);
+  };
+
+  const handleDeleteSlot = (slotId) => {
+    const { deleteSlot } = require("../services/saveSystem");
+    deleteSlot(slotId);
+    setSaveSlots(getSaveSlots());
   };
 
   return (
@@ -145,6 +171,13 @@ function GameScreen({
                 </button>
               )}
               <button
+                className="btn-small"
+                onClick={handleOpenSaveModal}
+                title="Spiel speichern"
+              >
+                💾 Speichern
+              </button>
+              <button
                 className="btn-small btn-menu"
                 onClick={handleReturnToMenu}
               >
@@ -176,6 +209,17 @@ function GameScreen({
           )}
         </div>
       </div>
+
+      {/* Save Game Modal */}
+      <SaveSlotModal
+        isOpen={showSaveModal}
+        onClose={() => setShowSaveModal(false)}
+        slots={saveSlots}
+        mode="save"
+        onSelectSlot={handleSaveSlot}
+        onDeleteSlot={handleDeleteSlot}
+        currentStoryTitle={storyTitle}
+      />
     </div>
   );
 }

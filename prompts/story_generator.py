@@ -28,16 +28,14 @@ class StoryGenerator:
         return text.strip()
 
     def generate_story(self):
-        print("\n=== START: STORY GENERATOR ===")
-
-        # --- SCHRITT 1: BLUEPRINT ---
-        print("1. Erfinde Szenario (Blueprint)...")
+        # --- step 1: BLUEPRINT ---
+        print("1. Creating story (Blueprint)...")
         
         bp_prompt = PROMPT_CREATE_BLUEPRINT
         raw_bp = query_llm(bp_prompt, temp=0.9)
         
         if not raw_bp: 
-            print("FEHLER: Timeout beim Blueprint. Abbruch.")
+            print("Error: Blueprint timeout.")
             return False
 
         try:
@@ -45,11 +43,11 @@ class StoryGenerator:
             suspects = blueprint['suspects']
             print(f"   -> {blueprint['setting_desc']}")
         except:
-            print("FEHLER: Blueprint JSON defekt.")
+            print("Error: Blueprint JSON not correct.")
             return False
 
-        # --- SCHRITT 2: BIBEL (Der kritische Teil) ---
-        print("2. Schreibe Bibel (Das dauert lange)...")
+        # --- step 2: BIBLE  ---
+        print("2. Writing Bible (This can take some time)...")
         prompt_bible = PROMPT_BIBLE_GEN.format(
             setting_desc=blueprint['setting_desc'],
             year=blueprint['year'],
@@ -60,12 +58,10 @@ class StoryGenerator:
             s3_name=suspects[2]['name'], s3_role=suspects[2]['role']
         )
         
-        # Retry-Logik für die Bibel, da sie am öftesten fehlschlägt
         bible_text = self._query_with_retry(prompt_bible, temp=0.8, max_tokens=15000)
         
-        if not bible_text: # ABBRUCH-BEDINGUNG
-            print("KRITISCHER FEHLER: Konnte Bibel nicht generieren (Timeout).")
-            print("Breche ab, bevor inkonsistente Daten entstehen.")
+        if not bible_text: 
+            print("ERROR: Bible could not be generated (Timeout).")
             return False
 
         # --- SCHRITT 2.5: ANALYSE (Wer ist der Mörder?) ---

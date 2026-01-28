@@ -17,11 +17,9 @@ def validate_response(response: str, character, player_input: str, story_state: 
                 "suggestion": "Formuliere das um, ohne diese Worte."
             }
 
-    # 2. LLM Check: Inhaltliche Prüfung
-    # Wir bauen eine Liste der Dinge, die der Charakter NICHT sagen darf
+    # 2. LLM Check
     constraints = character.negative_constraints
     
-    # Timeline-Geheimnisse extrahieren (alles was (GEHEIM) hat)
     secrets = []
     for entry in character.timeline:
         if "(GEHEIM)" in entry.get("action", "") or "(GEHEIM)" in entry.get("detail", ""):
@@ -53,9 +51,12 @@ def validate_response(response: str, character, player_input: str, story_state: 
     prompt = "\n".join(prompt_parts)
 
     try:
-        # Strenge Temperatur für den Richter
         raw = query_llm(prompt, 0.0, max_tokens=300)
         clean = raw.replace("```json", "").replace("```", "").strip()
         return json.loads(clean)
     except:
         return {"valid": True, "problems": []}
+    
+
+
+    

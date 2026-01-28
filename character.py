@@ -115,8 +115,7 @@ class Character:
         if self.negative_constraints:
             neg_constraints_text = "\n[VERBOTE / WAS DU VERSCHWEIGEN MUSST]\n" + "\n".join([f"- {c}" for c in self.negative_constraints])
 
-        # 3. Der Base-Prompt
-        # Wir speichern das separat, damit wir es bei Retries wiederverwenden können.
+        # 3. Base-Prompt
         system_prompt_parts = [
             f"Du spielst die Rolle von: {self.name}, {self.role}, {self.age} Jahre alt.",
             f"Charakter-Traits: {', '.join(self.traits)}.",
@@ -132,7 +131,7 @@ class Character:
             neg_constraints_text,
             
             "\n[REGIEANWEISUNGEN]",
-            f"{self.dialogue_rules.get('max_sentences')}",
+            f"{self.dialogue_rules.get("max_sentences")}"
             f"- {self.dialogue_rules.get('answer_style')}",
             "- Max 3-4 Sätze.",
             greeting_instruction,

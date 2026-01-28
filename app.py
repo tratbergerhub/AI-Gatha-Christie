@@ -44,12 +44,11 @@ def get_story_intro():
     """Gibt Titel, Intro und Hard Facts an React."""
     if not current_story_data:
         return jsonify({"error": "Keine Story geladen"}), 500
-
+        
     return jsonify({
         "title": current_story_data.get("meta", {}).get("title", ""),
         "intro": current_story_data.get("presentation", {}).get("intro_text", ""),
-        "setting": current_story_data.get("meta", {}).get("setting", ""),
-        "setting_year": current_story_data.get("meta", {}).get("setting_year", "1930er")
+        "setting": current_story_data.get("meta", {}).get("setting", "")
     })
 
 @app.route('/api/characters', methods=['GET'])
@@ -61,21 +60,20 @@ def get_characters():
 @app.route('/api/chat', methods=['POST'])
 def chat_with_character():
     """
-    React sendet: { "character_id": "char_1", "message": "Wo warst du?" }
-    Python antwortet: { "response": "Ich war in der Küche." }
+    React sends: { "character_id": "char_1", "message": "Wo warst du?" }
+    Python responds: { "response": "Ich war in der Küche." }
     """
     data = request.json
     char_id = data.get("character_id")
     user_msg = data.get("message")
 
-    # Finde den richtigen Charakter
+    # find the correct character
     target_char = next((c for c in current_characters if c.id == char_id), None)
     
     if not target_char:
         return jsonify({"error": "Charakter nicht gefunden"}), 404
 
-    # Generiere Antwort mit deinem bestehenden Code
-    # respond_to ruft ja das LLM auf
+    # generate response
     ai_response = target_char.respond_to(user_msg, current_story_state)
     
     return jsonify({

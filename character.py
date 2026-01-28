@@ -132,7 +132,7 @@ class Character:
             neg_constraints_text,
             
             "\n[REGIEANWEISUNGEN]",
-            f"{self.dialogue_rules.get("max_sentences")}"
+            f"{self.dialogue_rules.get('max_sentences')}",
             f"- {self.dialogue_rules.get('answer_style')}",
             "- Max 3-4 Sätze.",
             greeting_instruction,

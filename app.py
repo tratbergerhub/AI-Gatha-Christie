@@ -44,11 +44,12 @@ def get_story_intro():
     """Gibt Titel, Intro und Hard Facts an React."""
     if not current_story_data:
         return jsonify({"error": "Keine Story geladen"}), 500
-        
+
     return jsonify({
         "title": current_story_data.get("meta", {}).get("title", ""),
         "intro": current_story_data.get("presentation", {}).get("intro_text", ""),
-        "setting": current_story_data.get("meta", {}).get("setting", "")
+        "setting": current_story_data.get("meta", {}).get("setting", ""),
+        "setting_year": current_story_data.get("meta", {}).get("setting_year", "1930er")
     })
 
 @app.route('/api/characters', methods=['GET'])

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
+import ThemePreview from './ThemePreview';
 
 function SettingsScreen({ onBack, settings, onSettingsChange }) {
   const [localSettings, setLocalSettings] = useState(settings);
@@ -85,6 +86,9 @@ function SettingsScreen({ onBack, settings, onSettingsChange }) {
         <h2 className="panel-header">⚙️ Einstellungen</h2>
 
         <div className="settings-content">
+          {/* Theme Preview Section */}
+          <ThemePreview />
+
           <div className="setting-item">
             <label htmlFor="text-speed">Textgeschwindigkeit</label>
             <select

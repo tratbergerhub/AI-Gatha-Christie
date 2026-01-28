@@ -5,11 +5,18 @@ import GameScreen from "./components/GameScreen";
 import InstructionsScreen from "./components/InstructionsScreen";
 import SettingsScreen from "./components/SettingsScreen";
 import CreditsScreen from "./components/CreditsScreen";
-// import { CHARACTERS } entfernt -> nutzen jetzt dynamische Daten
+import GeneratingScreen from "./components/GeneratingScreen";
+// import { CHARACTERS} entfernt -> nutzen jetzt dynamische Daten
 import { api } from "./services/api";
+import { loadFromSlot, saveToSlot } from "./services/saveSystem";
+import { ThemeProvider, useTheme } from "./contexts/ThemeContext";
+import "./themes/ThemeStyles.css";
 import "./App.css";
 
-function App() {
+function AppContent() {
+  // Access theme context
+  const { updateThemeFromYear } = useTheme();
+
   // --- STATE MANAGEMENT ---
 
   // Navigation
@@ -26,6 +33,7 @@ function App() {
     title: "",
     intro: "",
     setting: "",
+    setting_year: "", // Add year field
   });
   const [availableCharacters, setAvailableCharacters] = useState([]);
   const [loadingError, setLoadingError] = useState(null);
@@ -73,6 +81,11 @@ function App() {
       ]);
       setStoryData(storyInfo);
       setAvailableCharacters(charList);
+
+      // Update theme based on story year
+      if (storyInfo.setting_year) {
+        updateThemeFromYear(storyInfo.setting_year);
+      }
     } catch (error) {
       console.error("Fehler beim Laden:", error);
       setLoadingError("Verbindung zum Server fehlgeschlagen. Läuft server.py?");
@@ -217,6 +230,55 @@ function App() {
     }
   };
 
+  // --- SAVE/LOAD HANDLERS ---
+
+  const handleLoadGame = (slotId) => {
+    const savedData = loadFromSlot(slotId);
+    if (!savedData) {
+      alert("Fehler beim Laden des Spielstands.");
+      return;
+    }
+
+    // Restore game state
+    setStoryData(savedData.storyData || {});
+    setAvailableCharacters(savedData.characters || []);
+    setCurrentCharId(savedData.currentCharacterId || null);
+    setMessages(savedData.messages || []);
+    setClues(savedData.clues || []);
+    setGameResult(null);
+
+    // Update theme based on loaded story
+    if (savedData.storyData?.setting_year) {
+      updateThemeFromYear(savedData.storyData.setting_year);
+    }
+
+    // Navigate to game screen
+    setCurrentScreen("game");
+  };
+
+  const handleSaveGame = (slotId) => {
+    const currentCharacter = availableCharacters.find(
+      (c) => c.id === currentCharId,
+    );
+
+    const success = saveToSlot(slotId, {
+      storyData,
+      characters: availableCharacters,
+      currentCharacterId: currentCharId,
+      currentCharacterName: currentCharacter?.name || null,
+      messages,
+      clues,
+    });
+
+    if (success) {
+      alert("Spiel gespeichert!");
+    } else {
+      alert("Fehler beim Speichern.");
+    }
+
+    return success;
+  };
+
   // --- RENDER LOGIC ---
 
   // Globaler Lade-Screen beim ersten Start
@@ -241,9 +303,12 @@ function App() {
         return (
           <MainMenu
             onNewGame={handleNewGame}
+            onGenerateNew={handleGenerateNew}
+            onLoadGame={handleLoadGame}
             onInstructions={() => setCurrentScreen("instructions")}
             onSettings={() => setCurrentScreen("settings")}
             onCredits={() => setCurrentScreen("credits")}
+            storyData={storyData}
           />
         );
 
@@ -274,6 +339,8 @@ function App() {
             onSendMessage={handleSendMessage}
             onSolveCase={handleSolveCase}
             onNewGame={handleGenerateNew}
+            onSaveGame={handleSaveGame}
+            storyTitle={storyData.title}
           />
         );
 
@@ -300,24 +367,19 @@ function App() {
   };
 
   return (
-    <div className="App">
-      {/* Das normale Spiel wird immer gerendert */}
+    <div className="App theme-transition">
       {renderScreen()}
-
-      {/* Das Overlay wird nur angezeigt, wenn generiert wird */}
-      {isGenerating && (
-        <div className="loading-overlay">
-          <div className="spinner"></div>
-          <div className="loading-content">
-            <h2>Ein neuer Fall wird konstruiert...</h2>
-            <p>
-              Die KI schreibt das Drehbuch, instruiert die Schauspieler und legt
-              Beweise.
-            </p>
-          </div>
-        </div>
-      )}
+      <GeneratingScreen isGenerating={isGenerating} />
     </div>
+  );
+}
+
+// Main App component with ThemeProvider
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 

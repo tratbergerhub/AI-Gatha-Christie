@@ -87,6 +87,11 @@ class StoryGenerator:
             bible_text=bible_text,
             setting_desc=blueprint['setting_desc'],
             victim_name=blueprint['victim']['name'],
+<<<<<<< HEAD
+            murderer_name=murderer_name, # <--- Wir nutzen das Wissen aus der Bibel
+            year=blueprint['year'] # <--- WICHTIG: Jahr für Theme-System
+=======
+>>>>>>> 79406bcb400fb8abcb6dc1adc3313a4a99be4a66
             murderer_name=murderer_name 
         )
         

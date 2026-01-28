@@ -106,7 +106,11 @@ STORY BIBEL:
 
 FORMAT (JSON):
 {{
-  "meta": {{ "title": "Titel", "setting": "{setting_desc}" }},
+  "meta": {{
+    "title": "Titel",
+    "setting": "{setting_desc}",
+    "setting_year": "{year}"
+  }},
   "presentation": {{
     "intro_header": "AKTE: {victim_name}",
     "intro_text": "Atmosphärischer Text für den Spieler. Nenne die 3 Hard Facts KLAR UND DEUTLICH.",

@@ -1,16 +1,18 @@
-/* Vintage Detective Theme - 1930s Aesthetic */
+/* Dynamic Theme Support - All Time Periods */
 
-@import url("https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap");
+/* Note: ThemeStyles.css contains the base theme CSS variables and Google Fonts imports */
+/* This file uses those dynamic variables for backward compatibility */
 
+/* Legacy color mapping for backward compatibility */
 :root {
-  --sepia-dark: #3d2817;
-  --sepia-medium: #6b4423;
-  --sepia-light: #d4a574;
-  --paper-bg: #f4e8d0;
-  --ink-black: #1a1a1a;
-  --aged-white: #faf7f2;
-  --red-stamp: #8b2e2e;
-  --gold-accent: #d4af37;
+  --sepia-dark: var(--color-primary);
+  --sepia-medium: var(--color-secondary);
+  --sepia-light: var(--color-accent);
+  --paper-bg: var(--color-paper);
+  --ink-black: var(--color-text);
+  --aged-white: var(--color-textLight);
+  --red-stamp: var(--color-highlight);
+  --gold-accent: var(--color-accent);
 }
 
 * {
@@ -20,13 +22,13 @@
 }
 
 body {
-  font-family: "Crimson Text", serif;
+  font-family: var(--font-primary);
   background: linear-gradient(
     135deg,
-    var(--sepia-dark) 0%,
-    var(--sepia-medium) 100%
+    var(--color-background) 0%,
+    var(--color-backgroundSecondary) 100%
   );
-  color: var(--ink-black);
+  color: var(--color-text);
   min-height: 100vh;
   background-attachment: fixed;
 }
@@ -131,7 +133,7 @@ body {
   font-size: 1.3rem;
   font-weight: 600;
   background: var(--sepia-dark);
-  color: var(--aged-white);
+  color: #f5f5f5; /* Always light text on dark button */
   border: 3px solid var(--gold-accent);
   cursor: pointer;
   transition: all 0.3s ease;
@@ -142,6 +144,7 @@ body {
 
 .btn-vintage:hover {
   background: var(--sepia-medium);
+  color: #ffffff; /* Ensure white text on hover */
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
 }
@@ -686,28 +689,36 @@ body {
 }
 
 .game-title {
-  font-family: "Special Elite", monospace;
+  font-family: var(--font-accent);
   font-size: 3.5rem;
-  color: var(--gold-accent);
-  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+  color: var(--color-accent);
+  text-shadow: var(--text-shadow);
   margin: 0;
   letter-spacing: 0.3rem;
+  transition: all 0.5s ease;
 }
 
 .game-subtitle {
-  font-family: "Special Elite", monospace;
+  font-family: var(--font-accent);
   font-size: 2.5rem;
-  color: var(--sepia-light);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  color: var(--color-textLight);
+  text-shadow: var(--text-shadow);
   margin: 0.5rem 0;
   letter-spacing: 0.5rem;
+  transition: all 0.5s ease;
 }
 
 .game-tagline {
   font-size: 1.2rem;
-  color: var(--aged-white);
+  color: var(--color-textLight);
   font-style: italic;
   margin-top: 1rem;
+  transition: all 0.5s ease;
+}
+
+.theme-indicator {
+  animation: fadeIn 1s ease;
+  transition: all 0.5s ease;
 }
 
 /* Menu Buttons */
@@ -785,7 +796,7 @@ body {
 .credits-panel {
   max-width: 900px;
   margin: 2rem auto;
-  background: var(--paper-bg);
+  background: #f4e8d0; /* Light paper background for readability */
   border: 3px solid var(--sepia-dark);
   border-radius: 12px;
   padding: 2rem;
@@ -807,7 +818,7 @@ body {
 .panel-header {
   font-family: "Special Elite", monospace;
   font-size: 2rem;
-  color: var(--sepia-dark);
+  color: #1a1a1a; /* Always dark text for readability */
   text-align: center;
   border-bottom: 3px double var(--sepia-medium);
   padding-bottom: 1rem;
@@ -825,7 +836,7 @@ body {
 .instruction-section,
 .credit-section {
   margin-bottom: 2rem;
-  background: var(--aged-white);
+  background: #faf7f2; /* Light background for readability */
   padding: 1.5rem;
   border-radius: 8px;
   border-left: 4px solid var(--gold-accent);
@@ -834,7 +845,7 @@ body {
 .instruction-section h3,
 .credit-section h3 {
   font-size: 1.4rem;
-  color: var(--sepia-dark);
+  color: #1a1a1a; /* Always dark text */
   margin-bottom: 1rem;
 }
 
@@ -843,6 +854,7 @@ body {
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 0.5rem;
+  color: #2d2d2d; /* Dark gray for body text */
 }
 
 .instruction-section ul {
@@ -855,6 +867,7 @@ body {
   padding-left: 1.5rem;
   position: relative;
   font-size: 1.1rem;
+  color: #2d2d2d; /* Dark gray for list items */
 }
 
 .instruction-section li:before {
@@ -871,7 +884,7 @@ body {
 }
 
 .setting-item {
-  background: var(--aged-white);
+  background: #faf7f2; /* Light background for readability */
   padding: 1.5rem;
   margin-bottom: 1rem;
   border-radius: 8px;
@@ -880,7 +893,7 @@ body {
 
 .setting-item label {
   font-size: 1.2rem;
-  color: var(--sepia-dark);
+  color: #1a1a1a; /* Always dark text on light background */
   font-weight: 600;
   display: block;
   margin-bottom: 0.5rem;
@@ -891,7 +904,8 @@ body {
   padding: 0.8rem;
   font-family: "Crimson Text", serif;
   font-size: 1.1rem;
-  background: var(--paper-bg);
+  background: #faf7f2; /* Light background */
+  color: #1a1a1a; /* Dark text for readability */
   border: 2px solid var(--sepia-medium);
   border-radius: 6px;
   cursor: pointer;
@@ -928,8 +942,8 @@ body {
   font-family: "Crimson Text", serif;
   font-size: 1.2rem;
   font-weight: 600;
-  background: var(--red-stamp);
-  color: var(--aged-white);
+  background: #c53030; /* Explicit red for contrast */
+  color: #ffffff; /* Always white text */
   border: 2px solid darkred;
   border-radius: 6px;
   cursor: pointer;
@@ -938,13 +952,14 @@ body {
 
 .btn-danger:hover {
   background: darkred;
+  color: #ffffff; /* Ensure white text on hover */
   transform: scale(1.02);
 }
 
 .warning-text {
   margin-top: 0.8rem;
   font-size: 0.95rem;
-  color: var(--red-stamp);
+  color: #c53030; /* Explicit red for warning */
   font-style: italic;
 }
 

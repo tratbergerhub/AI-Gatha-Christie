@@ -50,18 +50,14 @@ def solve_murder(characters):
     print("Sie haben nur EINEN Versuch!\n")
     print("Mit 'back' zurück zum Menü.")
 
-    # 1. Get User Input
     user_suspect = input("Wer ist der Mörder? ").lower().strip()
     if user_suspect == "back": return "back"
     if user_suspect == "exit": return "exit"
 
 
-
-    # 2. Find the REAL Killer and Weapon from loaded data
     real_killer = None
 
     for char in characters.values():
-        # We look for the flag we added to the JSON
         if getattr(char, "is_murderer", False): 
             real_killer = char
             break
@@ -70,12 +66,8 @@ def solve_murder(characters):
         print("Fehler: Kein Mörder in den Daten definiert!")
         return "back"
 
-    # 3. Check if User is Correct (Fuzzy Matching)
-    # We check if the user's input appears inside the killer's name (e.g. "James" in "James Whitmore")
-    
     suspect_correct = user_suspect in real_killer.name.lower() or user_suspect in real_killer.role.lower()
     
-    # 4. Result
     if suspect_correct:
         print("\n------------------------------------------------")
         print("GRATULATION! SIE HABEN DEN FALL GELÖST!")

@@ -1,4 +1,3 @@
-# SCHRITT 1: Die Idee finden (Blueprint)
 PROMPT_CREATE_BLUEPRINT = """
 Du bist ein kreativer Showrunner.
 Erfinde ein EINZIGARTIGES Setting und einen Cast für ein düsteres Kriminal-Drama ("Closed Circle").
@@ -23,7 +22,6 @@ Gib NUR folgendes JSON zurück:
 }
 """
 
-# SCHRITT 2: Bibel erstellen
 PROMPT_BIBLE_GEN = """
 Deine Rolle:
 Du bist ein preisgekrönter Autor von psychologischen Thrillern. Du schreibst Literatur, keine Skripte.
@@ -78,7 +76,6 @@ TEIL 5: DIE AUFLÖSUNG
 - Der Beweis: Welcher "Hard Fact" aus Teil 1 beweist, dass das Alibi unmöglich ist?
 """
 
-# SCHRITT 3: Überprüfung der Bibel
 PROMPT_ANALYZE_BIBLE = """
 Lies die folgende Story-Bibel aufmerksam durch.
 Identifiziere, wer vom Autor als Mörder festgelegt wurde.
@@ -94,7 +91,6 @@ GIB NUR EIN JSON ZURÜCK:
 }}
 """
 
-# SCHRITT 4: Intro für den Spieler
 PROMPT_EXTRACT_STORY = """
 Basierend auf der Story-Bibel, erstelle 'story.json'.
 
@@ -123,7 +119,6 @@ FORMAT (JSON):
 }}
 """
 
-# SCHRITT 5: Charakter-Daten esrtellen
 PROMPT_EXTRACT_CHAR = """
 Erstelle das JSON für: {char_name} ({char_role}).
 
@@ -176,7 +171,6 @@ FORMAT (JSON):
 }}
 """
 
-# JSON-REPARATUR-PROMPT
 PROMPT_FIX_JSON = """
 ACHTUNG: Das JSON, das du gerade erstellt hast, enthält Syntaxfehler und konnte nicht geladen werden.
 Fehlermeldung: {error_msg}

@@ -7,7 +7,7 @@ def load_characters():
     characters = {}
 
     for i, filename in enumerate(os.listdir(CHARACTERS_DIR)):
-        if filename.endswith(".json"):  # nach JSON files suchen
+        if filename.endswith(".json"): 
             path = os.path.join(CHARACTERS_DIR, filename)
 
             with open(path, "r", encoding="utf8") as f:
@@ -19,7 +19,7 @@ def load_characters():
     return characters
 
 
-BASE_DIR = os.path.dirname(__file__) # Das ist der Ordner "prompts"
+BASE_DIR = os.path.dirname(__file__) 
 
 def load_story_data():
     """

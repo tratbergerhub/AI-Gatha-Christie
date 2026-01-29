@@ -83,7 +83,6 @@ class Character:
             # Target Name schön machen (z.B. 'james_whitmore' -> 'James Whitmore')
             target_name = susp.get('target', 'Jemand').replace("_", " ").title()
             rationale = susp.get('rationale', '')
-            # Hint Lines als Beispiele formatieren
             hint_lines = '" oder "'.join(susp.get('hint_lines', []))
             
             text += f"- BESCHULDIGE {target_name.upper()}:\n"
@@ -97,10 +96,6 @@ class Character:
         HISTORY_WINDOW = 20
         player_input = player_input.strip()
 
-        # 1. Clue Detection -> zurzeit nicht in verwendung -> für später merken
-        # story_state.auto_add_clues(player_input)
-
-        # 2. History & Greeting Logic
         recent_history = self.chat_history[-HISTORY_WINDOW:]
         history_block = ""
         if recent_history:
@@ -115,7 +110,7 @@ class Character:
         if self.negative_constraints:
             neg_constraints_text = "\n[VERBOTE / WAS DU VERSCHWEIGEN MUSST]\n" + "\n".join([f"- {c}" for c in self.negative_constraints])
 
-        # 3. Base-Prompt
+        # Base-Prompt
         system_prompt_parts = [
             f"Du spielst die Rolle von: {self.name}, {self.role}, {self.age} Jahre alt.",
             f"Charakter-Traits: {', '.join(self.traits)}.",
@@ -145,17 +140,14 @@ class Character:
             "\nANTWORT (Bleib in der Rolle):"
         ]
 
-        # Das ist unser Start-Prompt für Versuch 1
         base_prompt = "\n".join(system_prompt_parts)
         current_prompt = base_prompt
         
         last_response = ""
 
-        # 4. Die Retry-Schleife
+        
         for attempt in range(MAX_RETRIES):
             try:
-                # LLM Aufruf
-                # Bei Retries senken wir die Temperatur leicht, damit es gehorcht
                 temp = 0.7 if attempt == 0 else 0.5
                 llm_response = query_llm(current_prompt, temp, max_tokens=250)
 
@@ -175,9 +167,6 @@ class Character:
                 # --- FEHLERFALL ---
                 print(f"Versuch {attempt+1} fehlgeschlagen. Probleme: {validation.get('problems')}")
                 
-                # Wir bauen den Prompt neu, BEHALTEN aber den Basis-Kontext!
-                # Wir hängen die Kritik einfach hinten an den ursprünglichen Prompt an.
-                
                 error_instruction = (
                     f"\n\n[SYSTEM-MELDUNG: KORREKTUR ERFORDERLICH]\n"
                     f"Deine letzte Antwort verletzte folgende Regeln: {', '.join(validation.get('problems', []))}\n"
@@ -186,17 +175,14 @@ class Character:
                     f"\nNEUE ANTWORT:"
                 )
                 
-                # Der neue Prompt ist: Alter Kontext + Fehlerhinweis
                 current_prompt = base_prompt + error_instruction
                 
-                # loop neu starten
                 continue
 
             except Exception as e:
                 print(f"LLM Error in Versuch {attempt+1}: {e}")
                 continue
 
-        # 5. Fallback (Wenn alle 3 Versuche scheitern)
         print("WARNUNG: Alle Versuche fehlgeschlagen. Nutze letzte Antwort.")
         self.chat_history.append((player_input, last_response))
         return last_response

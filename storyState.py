@@ -1,7 +1,3 @@
-from clues import detect_clues
-from deduction_engine import DeductionEngine
-
-
 class StoryState:
     def __init__(self):
         self.location = "Wohnzimmer"
@@ -33,14 +29,6 @@ class StoryState:
                     self.solution_killer = char.name.lower()
                     self.solution_weapon = getattr(char, "murder_weapon", "unbekannt").lower()
                     print(f"[StoryState] Mörder registriert: {self.solution_killer}")
-
-    def auto_add_clues(self, player_input):
-        new_clues = detect_clues(player_input)
-        for clue in new_clues:
-            if clue not in self.clues_found:
-                self.clues_found.append(clue)
-                if self.deduction_engine:
-                    self.deduction_engine.apply_clue(clue)
 
     def get_summary(self):
         summary = f"Aktuelle Szene: {self.location}\n"

@@ -15,25 +15,21 @@ def typewriter_print(text, delay=0.01):
     for char in text:
         sys.stdout.write(char)
         sys.stdout.flush()
-        # Bei Punkten oder Zeilenumbrüchen etwas länger warten für Lesbarkeit
         if char == "\n":
             time.sleep(delay * 1)
         elif char in [".", "!", "?"]:
             time.sleep(delay * 1)
         else:
             time.sleep(delay)
-    print() # Zeilenumbruch am Ende sicherstellen
+    print() 
 
 def main():
-    # 1. Initiale Ladung beim Start
     story_data = load_story_data()
     characters = load_characters()
 
-    # Story State initialisieren
     story = StoryState()
     story.register_characters(characters)
 
-    # 2. Intro anzeigen (in eine Funktion ausgelagert, weil wir es wieder brauchen)
     def play_intro(current_story_data):
         if current_story_data:
             title = current_story_data.get("meta", {}).get("title", "Unbekannter Fall")
@@ -47,11 +43,9 @@ def main():
         else:
             print("Warnung: Keine Story-Daten geladen.\n")
 
-    # Intro beim ersten Start abspielen
     play_intro(story_data)
     print("Tippe 'exit' zum Beenden.\n")
 
-    # 3. Hauptloop
     while True:
         choice = main_menu()
 
@@ -60,11 +54,9 @@ def main():
             sys.exit(0)
 
         elif choice == "1":
-            # Hier übergeben wir die AKTUELLEN characters
             conversation_menu(characters, story)
 
         elif choice == "2":
-            # Hier auch
             solve_murder(characters)
 
         elif choice == "3":
@@ -73,31 +65,24 @@ def main():
             confirm = input("> ")
             
             if confirm.lower() == "j":
-                # A. Generator initialisieren
-                # WICHTIG: Pfade müssen zu deinem promptloader passen!
-                # Annahme: promptloader liegt in 'prompts/' und sucht in 'prompts/characters/'
+               
                 gen = StoryGenerator(
                     story_path="prompts", 
                     char_path="prompts/characters"
                 )
                 
-                # B. Generator starten
                 success = gen.generate_story()
                 
                 if success:
                     print("\nLade neue Daten...")
                     
-                    # C. RELOAD: Das ist der entscheidende Schritt!
-                    # Wir überschreiben die Variablen mit den neuen Daten
                     story_data = load_story_data()
                     characters = load_characters()
                     
-                    # Neuen StoryState erstellen (damit Clues/History resettet sind)
                     story = StoryState()
                     story.register_characters(characters)
                     
                     print("Neuer Fall geladen!")
-                    # D. Neues Intro abspielen
                     play_intro(story_data)
                 else:
                     print("Fehler bei der Generierung. Alter Fall bleibt aktiv.")

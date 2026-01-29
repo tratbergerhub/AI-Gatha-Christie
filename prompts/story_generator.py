@@ -28,7 +28,7 @@ class StoryGenerator:
         return text.strip()
 
     def generate_story(self):
-        # --- step 1: BLUEPRINT ---
+        # --- BLUEPRINT ---
         print("1. Creating story (Blueprint)...")
         
         bp_prompt = PROMPT_CREATE_BLUEPRINT
@@ -46,7 +46,7 @@ class StoryGenerator:
             print("Error: Blueprint JSON not correct.")
             return False
 
-        # --- step 2: BIBLE  ---
+        # --- BIBLE  ---
         print("2. Writing Bible (This can take some time)...")
         prompt_bible = PROMPT_BIBLE_GEN.format(
             setting_desc=blueprint['setting_desc'],
@@ -64,7 +64,7 @@ class StoryGenerator:
             print("ERROR: Bible could not be generated (Timeout).")
             return False
 
-        # --- SCHRITT 2.5: ANALYSE (Wer ist der Mörder?) ---
+        # --- ANALYSE  ---
         print("2.5 Analysiere Bibel auf Konsistenz...")
         analyze_prompt = PROMPT_ANALYZE_BIBLE.format(bible_text=bible_text)
         raw_analysis = query_llm(analyze_prompt, temp=0.1)
@@ -81,14 +81,14 @@ class StoryGenerator:
             print("WARNUNG: Analyse fehlgeschlagen. Nutze Fallback.")
             murderer_name = "Unbekannt"
 
-        # --- SCHRITT 3: STORY JSON ---
+        # --- STORY JSON ---
         print("3. Erstelle story.json...")
         prompt_story = PROMPT_EXTRACT_STORY.format(
             bible_text=bible_text,
             setting_desc=blueprint['setting_desc'],
             victim_name=blueprint['victim']['name'],
-            murderer_name=murderer_name, # <--- Wir nutzen das Wissen aus der Bibel
-            year=blueprint['year']# <--- WICHTIG: Jahr für Theme-System
+            murderer_name=murderer_name, 
+            year=blueprint['year']
         )
         
         raw_story = query_llm(prompt_story, temp=0.1, max_tokens=15000)
@@ -98,7 +98,7 @@ class StoryGenerator:
         else:
             print("FEHLER: story.json konnte nicht generiert werden.")
 
-        # --- SCHRITT 4: CHARAKTERE ---
+        # --- CHARAKTERE ---
         print("4. Generiere Charaktere...")
         self._cleanup_old_characters()
 

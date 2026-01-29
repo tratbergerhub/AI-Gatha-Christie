@@ -2,17 +2,14 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 
-# Importiere deine Module
 from prompts.prompt_loader import load_characters, load_story_data
 from storyState import StoryState
 from prompts.story_generator import StoryGenerator
 
 
 app = Flask(__name__)
-CORS(app)  # Erlaubt React (Port 3000), auf Python (Port 5000) zuzugreifen
+CORS(app)  
 
-# -- GLOBALE VARIABLEN (Der Zustand des Spiels) --
-# In einer echten App würde man eine Datenbank nutzen, für hier reicht der Speicher.
 current_characters = []
 current_story_state = None
 current_story_data = {}
@@ -22,9 +19,8 @@ def init_game():
     global current_characters, current_story_state, current_story_data
     
     current_story_data = load_story_data()
-    character_objs = load_characters() # Gibt eine Liste oder Dict zurück
+    character_objs = load_characters() 
     
-    # Falls load_characters ein Dict zurückgibt, wandle es in Liste um
     if isinstance(character_objs, dict):
         current_characters = list(character_objs.values())
     else:
@@ -34,7 +30,6 @@ def init_game():
     current_story_state.register_characters(current_characters)
     print("Spiel initialisiert!")
 
-# Beim Start einmal laden
 init_game()
 
 # --- ENDPUNKTE FÜR REACT ---
@@ -54,7 +49,6 @@ def get_story_intro():
 @app.route('/api/characters', methods=['GET'])
 def get_characters():
     """Gibt die Liste der Verdächtigen an React."""
-    # Wir nutzen die to_dict() Methode von Schritt 1
     return jsonify([char.to_dict() for char in current_characters])
 
 @app.route('/api/chat', methods=['POST'])
@@ -67,13 +61,11 @@ def chat_with_character():
     char_id = data.get("character_id")
     user_msg = data.get("message")
 
-    # find the correct character
     target_char = next((c for c in current_characters if c.id == char_id), None)
     
     if not target_char:
         return jsonify({"error": "Charakter nicht gefunden"}), 404
 
-    # generate response
     ai_response = target_char.respond_to(user_msg, current_story_state)
     
     return jsonify({
@@ -85,12 +77,10 @@ def chat_with_character():
 def generate_new_story():
     """React kann per Knopfdruck eine neue Story bauen."""
     try:
-        # Initialisiere deinen Generator
         gen = StoryGenerator(story_path="prompts", char_path="prompts/characters")
         success = gen.generate_story()
         
         if success:
-            # WICHTIG: Alles neu in den Speicher laden!
             init_game()
             return jsonify({"status": "success", "message": "Neue Story erstellt!"})
         else:
@@ -111,18 +101,14 @@ def solve_case():
     if not current_story_state:
         return jsonify({"error": "Kein Spiel aktiv"}), 400
 
-    # Wir suchen das Charakter-Objekt anhand der ID
     suspect = next((c for c in current_characters if c.id == suspect_id), None)
     
     if not suspect:
         return jsonify({"correct": False, "message": "Verdächtiger nicht gefunden."})
 
-    # Wir prüfen gegen die im StoryState gespeicherte Lösung
     real_killer_name = current_story_state.solution_killer.lower()
     suspect_name = suspect.name.lower()
     
-    # Simpler Namensvergleich
-    # Da wir in storyState den Namen speichern:
     is_correct = suspect_name in real_killer_name or real_killer_name in suspect_name
     return jsonify({
         "correct": is_correct,
@@ -131,5 +117,4 @@ def solve_case():
     })
 
 if __name__ == '__main__':
-    # Startet den Server auf Port 5000
     app.run(debug=True, port=5000)
